@@ -3,7 +3,7 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0">
-	<title>15 Jeux 3D — Sira Studio</title>
+	<title>25 Jeux 3D — Sira Studio</title>
 	<style>
 		html, body, #canvas { margin: 0; padding: 0; border: 0; width: 100%; height: 100%; }
 		body { background: #2a1408; color: #fff3d6; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
@@ -40,7 +40,7 @@
 <body>
 	<canvas id="canvas">Ton navigateur ne peut pas afficher le jeu.</canvas>
 	<div id="status">
-		<div id="sira-titre">15 JEUX 3D — SIRA</div>
+		<div id="sira-titre">25 JEUX 3D — SIRA</div>
 		<div id="sira-sous">LA MECQUE • STUDIO 3D</div>
 		<div id="sira-barre"><div id="sira-plein"></div></div>
 		<div id="sira-texte">Chargement…</div>
@@ -56,9 +56,9 @@
 		try { Object.defineProperty(window, 'devicePixelRatio', { get: function () { return pts; }, configurable: true }); } catch (e) {}
 	}());
 	</script>
-	<script src="index.js?v=20261204-161555"></script>
+	<script src="index.js?v=20261204-181606"></script>
 	<script>
-	const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"minijeux-20261204-161555.pck":38153740,"index.wasm":31937358},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"minijeux-20261204-161555.pck"};
+	const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"minijeux-20261204-181606.pck":41423480,"index.wasm":31937358},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"minijeux-20261204-181606.pck"};
 	const engine = new Engine(GODOT_CONFIG);
 	const statusEl = document.getElementById('status');
 	const barEl = document.getElementById('sira-plein');
