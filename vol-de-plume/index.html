@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0">
+	<title>Le Vol de Plume — Sira</title>
+	<style>
+		html, body, #canvas { margin: 0; padding: 0; border: 0; width: 100%; height: 100%; }
+		body { background: #2a1408; color: #fff3d6; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+		#canvas { display: block; }
+		#canvas:focus { outline: none; }
+		#status {
+			position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column;
+			justify-content: center; align-items: center; gap: 18px; padding: 24px;
+			background: radial-gradient(ellipse at 50% 35%, #2f7ec7 0%, #8f5c45 58%, #3c1b0c 100%);
+			font-family: 'Trebuchet MS', 'Segoe UI', Arial, sans-serif; text-align: center;
+		}
+		#sira-titre {
+			font-size: clamp(28px, 7vw, 54px); font-weight: 900; color: #ffd84a; letter-spacing: .04em;
+			text-shadow: 0 4px 0 #5a2f0c, 2px 0 0 #5a2f0c, -2px 0 0 #5a2f0c, 0 -2px 0 #5a2f0c;
+		}
+		#sira-sous {
+			background: #d6452b; border: 3px solid #5a2f0c; border-radius: 16px; padding: 6px 18px;
+			font-weight: 800; font-size: clamp(13px, 3.2vw, 18px); color: #fff;
+		}
+		#sira-barre {
+			width: min(74vw, 380px); height: 20px; border-radius: 12px;
+			background: #3a1a0a; border: 3px solid #5a2f0c; overflow: hidden;
+		}
+		#sira-plein {
+			height: 100%; width: 0%; background: linear-gradient(#ffe27a, #f5b921);
+			border-radius: 9px; transition: width .2s linear;
+		}
+		#sira-texte { font-size: clamp(14px, 3.6vw, 18px); font-weight: 700; color: #fff3d6; }
+	</style>
+	
+</head>
+<body>
+	<canvas id="canvas">Ton navigateur ne peut pas afficher le jeu.</canvas>
+	<div id="status">
+		<div id="sira-titre">LE VOL DE PLUME</div>
+		<div id="sira-sous">MINI-JEU SIRA</div>
+		<div id="sira-barre"><div id="sira-plein"></div></div>
+		<div id="sira-texte">Chargement…</div>
+	</div>
+	<script>
+	(function () {
+		const vrai = window.devicePixelRatio || 1;
+		const tactile = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+		const css = window.innerWidth * window.innerHeight;
+		let pts = vrai;
+		if (tactile) pts = Math.min(vrai, 1.85);
+		else if (css > 0) pts = Math.min(vrai, Math.max(1, Math.sqrt(2.2e6 / css)));
+		try { Object.defineProperty(window, 'devicePixelRatio', { get: function () { return pts; }, configurable: true }); } catch (e) {}
+	}());
+	</script>
+	<script src="index.js"></script>
+	<script>
+	const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":7343488,"index.wasm":31937358},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+	const engine = new Engine(GODOT_CONFIG);
+	const statusEl = document.getElementById('status');
+	const barEl = document.getElementById('sira-plein');
+	const txtEl = document.getElementById('sira-texte');
+	engine.startGame({
+		onProgress: function (cur, tot) {
+			if (tot > 0) {
+				const pct = Math.min(100, Math.round((cur / tot) * 100));
+				barEl.style.width = pct + '%';
+				txtEl.textContent = 'Chargement : ' + pct + ' %';
+			}
+		}
+	}).then(function () {
+		statusEl.style.display = 'none';
+	}).catch(function (err) {
+		txtEl.textContent = 'Erreur : ' + (err && err.message ? err.message : err);
+	});
+	</script>
+</body>
+</html>
+
