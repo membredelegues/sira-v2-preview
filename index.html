@@ -640,6 +640,31 @@ const engine = new Engine(GODOT_CONFIG);
 	}
 }());
 		</script>
-	</body>
+	<!-- SIRA_DEV_MINIJEUX_START -->
+<script>
+(function () {
+	var q = (location.search || "") + (location.hash || "");
+	if (!/(atelier|dev)/i.test(q) || /atelier=non/i.test(q)) return;
+	var a = document.createElement("a");
+	a.id = "sira-dev-minijeux-btn";
+	a.href = "minijeux/?v=f2f596b-1796393162";
+	a.textContent = "🎮 24 MINI-JEUX";
+	a.style.cssText = [
+		"position:fixed", "left:14px", "top:150px", "z-index:9999",
+		"display:inline-flex", "align-items:center", "gap:6px",
+		"padding:10px 16px", "border-radius:18px",
+		"background:linear-gradient(#ffd766,#ffc23d)",
+		"color:#4a2a14", "font-family:Trebuchet MS,Segoe UI,Arial,sans-serif",
+		"font-weight:900", "font-size:15px", "letter-spacing:0.02em",
+		"text-decoration:none", "border:3px solid #5b3418",
+		"box-shadow:0 4px 0 #5b3418,0 6px 14px rgba(0,0,0,0.35)",
+		"cursor:pointer", "user-select:none", "-webkit-tap-highlight-color:transparent"
+	].join(";");
+	document.addEventListener("DOMContentLoaded", function () { document.body.appendChild(a); });
+	if (document.body) document.body.appendChild(a);
+})();
+</script>
+<!-- SIRA_DEV_MINIJEUX_END -->
+</body>
 </html>
 
