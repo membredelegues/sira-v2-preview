@@ -3,7 +3,7 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0">
-	<title>Le Vol de Plume — Sira</title>
+	<title>Le Vol de Plume — Sira 3D</title>
 	<style>
 		html, body, #canvas { margin: 0; padding: 0; border: 0; width: 100%; height: 100%; }
 		body { background: #2a1408; color: #fff3d6; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
@@ -16,7 +16,7 @@
 			font-family: 'Trebuchet MS', 'Segoe UI', Arial, sans-serif; text-align: center;
 		}
 		#sira-titre {
-			font-size: clamp(28px, 7vw, 54px); font-weight: 900; color: #ffd84a; letter-spacing: .04em;
+			font-size: clamp(24px, 6.2vw, 48px); font-weight: 900; color: #ffd84a; letter-spacing: .04em;
 			text-shadow: 0 4px 0 #5a2f0c, 2px 0 0 #5a2f0c, -2px 0 0 #5a2f0c, 0 -2px 0 #5a2f0c;
 		}
 		#sira-sous {
@@ -33,15 +33,17 @@
 		}
 		#sira-texte { font-size: clamp(14px, 3.6vw, 18px); font-weight: 700; color: #fff3d6; }
 	</style>
-	
+	<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
 </head>
 <body>
 	<canvas id="canvas">Ton navigateur ne peut pas afficher le jeu.</canvas>
 	<div id="status">
 		<div id="sira-titre">LE VOL DE PLUME</div>
-		<div id="sira-sous">MINI-JEU SIRA</div>
+		<div id="sira-sous">LA MECQUE EN 3D • SIRA</div>
 		<div id="sira-barre"><div id="sira-plein"></div></div>
-		<div id="sira-texte">Chargement…</div>
+		<div id="sira-texte">Chargement de La Mecque…</div>
 	</div>
 	<script>
 	(function () {
@@ -54,9 +56,9 @@
 		try { Object.defineProperty(window, 'devicePixelRatio', { get: function () { return pts; }, configurable: true }); } catch (e) {}
 	}());
 	</script>
-	<script src="index.js"></script>
+	<script src="index.js?v=20261205-075452"></script>
 	<script>
-	const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":7343488,"index.wasm":31937358},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+	const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"vol-plume-20261205-075452.pck":18780824,"index.wasm":31937358},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"vol-plume-20261205-075452.pck"};
 	const engine = new Engine(GODOT_CONFIG);
 	const statusEl = document.getElementById('status');
 	const barEl = document.getElementById('sira-plein');
