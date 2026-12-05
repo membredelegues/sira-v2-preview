@@ -3,7 +3,7 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0">
-	<title>Quêtes & Jeux 3D — Sira Studio</title>
+	<title>Sira Studio 3D — Hub Ouvert & 20 Quêtes/Jeux</title>
 	<style>
 		html, body, #canvas { margin: 0; padding: 0; border: 0; width: 100%; height: 100%; }
 		body { background: #2a1408; color: #fff3d6; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
@@ -16,7 +16,7 @@
 			font-family: 'Trebuchet MS', 'Segoe UI', Arial, sans-serif; text-align: center;
 		}
 		#sira-titre {
-			font-size: clamp(26px, 6.5vw, 50px); font-weight: 900; color: #ffd84a; letter-spacing: .04em;
+			font-size: clamp(24px, 6.2vw, 48px); font-weight: 900; color: #ffd84a; letter-spacing: .04em;
 			text-shadow: 0 4px 0 #5a2f0c, 2px 0 0 #5a2f0c, -2px 0 0 #5a2f0c, 0 -2px 0 #5a2f0c;
 		}
 		#sira-sous {
@@ -40,8 +40,8 @@
 <body>
 	<canvas id="canvas">Ton navigateur ne peut pas afficher le jeu.</canvas>
 	<div id="status">
-		<div id="sira-titre">4 QUÊTES & 11 JEUX 3D</div>
-		<div id="sira-sous">SIRA • ÉDITION STUDIO</div>
+		<div id="sira-titre">SIRA • HUB 3D OUVERT</div>
+		<div id="sira-sous">20 QUÊTES & JEUX 3D • LA MECQUE & MÉDINE</div>
 		<div id="sira-barre"><div id="sira-plein"></div></div>
 		<div id="sira-texte">Chargement…</div>
 	</div>
@@ -56,9 +56,9 @@
 		try { Object.defineProperty(window, 'devicePixelRatio', { get: function () { return pts; }, configurable: true }); } catch (e) {}
 	}());
 	</script>
-	<script src="index.js?v=20261204-224905"></script>
+	<script src="index.js?v=20261205-012014"></script>
 	<script>
-	const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"minijeux-20261204-224905.pck":39284120,"index.wasm":31937358},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"minijeux-20261204-224905.pck"};
+	const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"minijeux-20261205-012014.pck":50978740,"index.wasm":31937358},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"minijeux-20261205-012014.pck"};
 	const engine = new Engine(GODOT_CONFIG);
 	const statusEl = document.getElementById('status');
 	const barEl = document.getElementById('sira-plein');
