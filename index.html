@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
-	<head><script>fetch('version.txt?t='+Date.now()).then(r=>r.text()).then(v=>{v=v.trim();if(v&&v!=='b18c4e1-1797072138'&&!location.search.includes(v))location.replace('./?v='+v+(location.search?'&'+location.search.slice(1):'')+location.hash)}).catch(()=>{})</script><script>window.SIRA_PCK='sira-b18c4e1-1797072138.pck';window.SIRA_VILLE='sira-ville-a056afc5b0.pck';window.SIRA_CAMP='sira-camp-a056afc5b0.pck';window.SIRA_TENTE='sira-tente-a056afc5b0.pck';window.SIRA_CAMP_LEGER='sira-camp-a056afc5b0-leger.pck';window.SIRA_VILLE_LEGER='sira-ville-a056afc5b0-leger.pck';window.SIRA_EDITEUR='sira-editeur-8e77eb62cd.pck';window.SIRA_TAILLES={'sira-tente-a056afc5b0.pck':7291864,'sira-ville-a056afc5b0.pck':79246288,'sira-camp-a056afc5b0.pck':32349364,'sira-camp-a056afc5b0-leger.pck':24675156,'sira-ville-a056afc5b0-leger.pck':68311568};window.SIRA_POIDS={'sira-moteur-d1761edc41.wasm':8167678}</script>
+	<head><script>fetch('version.txt?t='+Date.now()).then(r=>r.text()).then(v=>{v=v.trim();if(v&&v!=='ae4b332-1797072703'&&!location.search.includes(v))location.replace('./?v='+v+(location.search?'&'+location.search.slice(1):'')+location.hash)}).catch(()=>{})</script><script>window.SIRA_PCK='sira-ae4b332-1797072703.pck';window.SIRA_VILLE='sira-ville-a056afc5b0.pck';window.SIRA_CAMP='sira-camp-a056afc5b0.pck';window.SIRA_TENTE='sira-tente-a056afc5b0.pck';window.SIRA_CAMP_LEGER='sira-camp-a056afc5b0-leger.pck';window.SIRA_VILLE_LEGER='sira-ville-a056afc5b0-leger.pck';window.SIRA_EDITEUR='sira-editeur-8e77eb62cd.pck';window.SIRA_TAILLES={'sira-tente-a056afc5b0.pck':7291864,'sira-ville-a056afc5b0.pck':79246288,'sira-camp-a056afc5b0.pck':32349364,'sira-camp-a056afc5b0-leger.pck':24675156,'sira-ville-a056afc5b0-leger.pck':68311568};window.SIRA_POIDS={'sira-moteur-d1761edc41.wasm':8167678}</script>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
 		<title>Sira v2</title>
@@ -9,52 +9,54 @@ html, body, #canvas { margin: 0; padding: 0; border: 0; }
 body { color: white; background-color: #2a1408; overflow: hidden; touch-action: none; }
 #canvas { display: block; }
 #canvas:focus { outline: none; }
-/* Écran d'attente : s'affiche tout de suite, avant le moteur (tools/web/shell.html). */
+/* Écran d'attente : aéré et cinématique (titre en haut dans le ciel, paysage + Adam dégagés au centre, barre en bas). */
 #status {
 	position: absolute; inset: 0; display: flex; flex-direction: column;
-	justify-content: center; align-items: center; gap: 2.2vh;
-	padding: 0 4vw 10vh 4vw; box-sizing: border-box;
+	justify-content: space-between; align-items: center;
+	padding: 6vh 4vw 4.5vh 4vw; box-sizing: border-box;
 	background: radial-gradient(ellipse at 50% 35%, #a8431c 0%, #5a2410 55%, #2a1408 100%);
 	font-family: 'Trebuchet MS', 'Segoe UI', Arial, sans-serif; text-align: center;
 }
-/* Sur écran paysage (PC / tablette / mobile couché), Adam & Plume se tiennent à droite (~68 %) :
-   on décale le titre, le ruban et la barre à gauche pour qu'ils ne passent JAMAIS sur la tête d'Adam ! */
+#sira-haut { display: flex; flex-direction: column; align-items: center; gap: 1.4vh; }
+#sira-bas { display: flex; flex-direction: column; align-items: center; gap: 1.1vh; width: 100%; }
 @media (min-aspect-ratio: 6/5) {
-	#status { padding: 0 min(28vw, 370px) 12vh 4vw; }
+	#status { padding: 6vh min(24vw, 320px) 5vh 4vw; }
 }
 /* Image d'accueil Option 2 (notre vrai Adam & Plume devant La Mecque) : identique au fond de l'écran titre
    pour une transition sans aucun saut ni flash d'ancien écran au démarrage. */
 #sira-image {
 	position: absolute; inset: 0; z-index: 0; opacity: 0; transition: opacity .45s ease;
-	background: linear-gradient(rgba(28,12,4,.10), rgba(28,12,4,.04) 45%, rgba(28,12,4,.48)), url(accueil.webp?v=opt2) center / cover no-repeat;
+	background: linear-gradient(rgba(28,12,4,.18) 0%, rgba(28,12,4,.02) 38%, rgba(28,12,4,.06) 68%, rgba(20,9,3,.62) 100%), url(accueil.webp?v=opt2) center / cover no-repeat;
 }
 #sira-image.pret { opacity: 1; }
 #status > :not(#sira-image) { position: relative; z-index: 1; }
 #sira-texte, #sira-note { text-shadow: 0 .08em .25em rgba(28,12,4,.95), 0 0 .5em rgba(28,12,4,.8); }
 #sira-titre {
 	font-family: Georgia, 'Times New Roman', serif;
-	font-size: min(14vw, 18vh); font-weight: 900; letter-spacing: .08em; line-height: 1;
-	background: linear-gradient(180deg, #fff4c4 0%, #f5c85c 48%, #b8741e 100%);
+	font-size: min(12vw, 15vh); font-weight: 900; letter-spacing: .10em; line-height: 1;
+	background: linear-gradient(180deg, #fff6cf 0%, #f5c85c 48%, #b8741e 100%);
 	-webkit-background-clip: text; background-clip: text; color: transparent;
-	filter: drop-shadow(0 .06em 0 #4a2107) drop-shadow(0 .14em .18em rgba(18,7,2,.65));
+	filter: drop-shadow(0 .05em 0 #4a2107) drop-shadow(0 .14em .22em rgba(18,7,2,.55));
 }
 #sira-sous {
-	background: linear-gradient(180deg, #9c231a 0%, #6b130e 100%);
-	border: 2px solid #e8c166; border-radius: 999px; padding: .38em 1.25em;
-	max-width: min(86vw, 540px);
-	color: #fff4d6; font-weight: 800; font-size: min(2.3vw, 2.3vh); letter-spacing: .05em;
-	box-shadow: 0 6px 18px rgba(18,6,2,.55), inset 0 1px 0 rgba(255,235,175,.35);
+	background: rgba(58, 24, 10, 0.74);
+	backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+	border: 1.5px solid rgba(236, 194, 102, 0.85); border-radius: 999px;
+	padding: .34em 1.45em; white-space: nowrap;
+	max-width: 92vw; overflow: hidden; text-overflow: ellipsis;
+	color: #fff3d2; font-weight: 700; font-size: clamp(10px, min(1.85vw, 2.0vh), 16px); letter-spacing: .09em;
+	box-shadow: 0 4px 14px rgba(18,6,2,.42);
 }
 #sira-barre {
-	width: min(56vw, 390px); height: 16px; border-radius: 999px;
-	background: rgba(28, 13, 5, 0.88); border: 2px solid #dfa840; overflow: hidden;
-	box-shadow: 0 6px 18px rgba(16,6,2,.55);
+	width: min(62vw, 420px); height: 14px; border-radius: 999px;
+	background: rgba(24, 11, 4, 0.82); border: 2px solid #e2b14a; overflow: hidden;
+	box-shadow: 0 4px 16px rgba(16,6,2,.55);
 }
 /* La barre glisse par « transform » : le navigateur la fait avancer tout seul, même pendant que le jeu
    occupe tout le processeur (avec « width » elle restait figée puis sautait). */
 #sira-plein { height: 100%; width: 100%; transform: translateX(-100%); background: linear-gradient(90deg, #d89624, #ffe388, #f5b921); border-radius: 999px; transition: transform .25s linear; will-change: transform; }
-#sira-texte { font-size: min(3.1vw, 2.6vh); font-weight: 700; color: #fff4dc; min-height: 1.3em; }
-#sira-note { font-size: min(2.7vw, 2.3vh); color: #f6cf8a; min-height: 1.3em; padding: 0 1em; }
+#sira-texte { font-size: clamp(12px, min(2.6vw, 2.2vh), 17px); font-weight: 700; color: #fff4dc; min-height: 1.3em; }
+#sira-note { font-size: clamp(11px, min(2.2vw, 1.9vh), 15px); color: #f6cf8a; min-height: 1.2em; padding: 0 1em; }
 /* TOURNE-CSS-DEBUT : téléphone tenu debout (yahya, 2026-11-19 : « tout est petit »). Le jeu est fait
    pour l'écran couché : on propose de tourner l'écran (plein écran + paysage), sans jamais bloquer. */
 #sira-tourne {
@@ -83,11 +85,15 @@ body { color: white; background-color: #2a1408; overflow: hidden; touch-action: 
 		<div id="status">
 			<div id="sira-image"></div>
 			<script>(function () { var i = new Image(); i.onload = function () { document.getElementById('sira-image').className = 'pret'; }; i.src = 'accueil.webp?v=opt2'; })();</script>
-			<div id="sira-titre">SIRA</div>
-			<div id="sira-sous">UN VOYAGE AU TEMPS DU PROPHÈTE (SAW)</div>
-			<div id="sira-barre"><div id="sira-plein"></div></div>
-			<div id="sira-texte">Chargement…</div>
-			<div id="sira-note"></div>
+			<div id="sira-haut">
+				<div id="sira-titre">SIRA</div>
+				<div id="sira-sous">UN VOYAGE AU TEMPS DU PROPHÈTE (SAW)</div>
+			</div>
+			<div id="sira-bas">
+				<div id="sira-barre"><div id="sira-plein"></div></div>
+				<div id="sira-texte">Chargement…</div>
+				<div id="sira-note"></div>
+			</div>
 		</div>
 
 		<script>
@@ -163,7 +169,7 @@ body { color: white; background-color: #2a1408; overflow: hidden; touch-action: 
 
 		<script src="sira-moteur-d1761edc41.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"sira-moteur-d1761edc41","experimentalVK":false,"fileSizes":{"sira-b18c4e1-1797072138.pck":5014804,"sira-moteur-d1761edc41.wasm":32098367},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"sira-moteur-d1761edc41","experimentalVK":false,"fileSizes":{"sira-ae4b332-1797072703.pck":5014804,"sira-moteur-d1761edc41.wasm":32098367},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 // Petit départ : la tente du réveil fait partie des fichiers de départ (scripts/paquets.gd).
 if (window.SIRA_TENTE && window.SIRA_TAILLES) GODOT_CONFIG.fileSizes[window.SIRA_TENTE] = window.SIRA_TAILLES[window.SIRA_TENTE];
