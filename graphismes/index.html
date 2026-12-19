@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sira — Vraies Maquettes Graphiques Godot (Avant / Après)</title>
+  <style>
+    :root {
+      --bg: #fdf0d7;
+      --card: #fffaf0;
+      --border: #ead0a8;
+      --shadow: #dfc091;
+      --orange: #e87928;
+      --orange-deep: #b85310;
+      --brown: #6e3416;
+      --brown-soft: #874926;
+      --teal: #2b8a80;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--brown);
+      line-height: 1.5;
+      padding: 20px 14px 48px;
+    }
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 5.2vw, 2.3rem);
+      color: var(--brown);
+    }
+    .badge {
+      display: inline-block;
+      background: #dff2ec;
+      color: var(--teal);
+      border: 1.5px solid #9fd4c8;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      margin: 0 auto;
+      max-width: 68ch;
+      color: var(--brown-soft);
+      font-size: 0.98rem;
+    }
+    .legend {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin: 22px 0 28px;
+    }
+    @media (min-width: 720px) {
+      .legend { grid-template-columns: 1fr 1fr; }
+    }
+    .legend-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: 0 5px 0 var(--shadow);
+    }
+    .legend-card h2 {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+      color: var(--orange-deep);
+    }
+    .legend-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--brown-soft);
+    }
+    .scene-card {
+      background: var(--card);
+      border: 2.5px solid var(--border);
+      border-radius: 24px;
+      padding: 14px;
+      margin-bottom: 28px;
+      box-shadow: 0 7px 0 var(--shadow), 0 14px 28px rgba(110, 52, 22, 0.1);
+    }
+    .scene-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .scene-title {
+      margin: 0;
+      font-size: 1.18rem;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: 2px solid var(--border);
+      background: #fff5e3;
+      color: var(--brown);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.12s;
+    }
+    .tab-btn.active {
+      background: var(--orange);
+      border-color: var(--orange-deep);
+      color: #fff;
+      box-shadow: 0 3px 0 var(--orange-deep);
+    }
+    .compare {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #222;
+      user-select: none;
+      touch-action: pan-y;
+      cursor: ew-resize;
+      border: 2px solid rgba(110, 52, 22, 0.14);
+    }
+    .compare img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .compare .after-wrap {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 0 0 50%);
+    }
+    .compare .divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      background: #fff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.45);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .compare .handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--orange);
+      border: 3px solid #fff;
+      color: #fff;
+      font-weight: 900;
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+      pointer-events: none;
+    }
+    .pill {
+      position: absolute;
+      top: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: rgba(34, 18, 9, 0.72);
+      color: #fffaf0;
+      pointer-events: none;
+      backdrop-filter: blur(4px);
+    }
+    .pill-left { left: 10px; }
+    .pill-right { right: 10px; background: rgba(232, 121, 40, 0.9); }
+    .hint {
+      margin: 9px 2px 0;
+      font-size: 0.84rem;
+      color: var(--brown-soft);
+      text-align: center;
+    }
+    .note-box {
+      background: #fff4df;
+      border: 2px dashed var(--shadow);
+      border-radius: 18px;
+      padding: 16px 18px;
+      font-size: 0.93rem;
+      color: var(--brown);
+    }
+    .note-box strong { color: var(--orange-deep); }
+    .video-hero {
+      background: var(--card);
+      border: 3px solid var(--orange);
+      border-radius: 24px;
+      padding: 16px;
+      margin: 20px 0 28px;
+      box-shadow: 0 8px 0 var(--orange-deep), 0 18px 34px rgba(110, 52, 22, 0.14);
+    }
+    .video-hero h2 {
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+      color: var(--orange-deep);
+    }
+    .video-hero p {
+      margin: 0 0 14px;
+      font-size: 0.94rem;
+      color: var(--brown-soft);
+    }
+    .video-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 820px) {
+      .video-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .video-box {
+      background: #1a100a;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(110, 52, 22, 0.18);
+    }
+    .video-box video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #1a100a;
+    }
+    .video-cap {
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fffaf0;
+      background: #3a1c0d;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .video-cap a {
+      color: #ffd089;
+      text-decoration: underline;
+    }
+    .features-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .f-pill {
+      background: #fff4df;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--brown);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="badge">100 % VRAI RENDU GODOT 4.7 (WebGL2 / OpenGL3) — ZÉRO FAUSSE MAQUETTE IA</span>
+      <h1>Pack « Dinguerie » sur Sira — Vidéos &amp; Avant / Après</h1>
+      <p class="subtitle">
+        Rendu directement dans <strong>ton vrai jeu Sira</strong> (même moteur exact que ton lien web et mobile).
+      </p>
+    </header>
+
+    <section class="video-hero">
+      <h2>NOUVEAU — Démo Vidéo Réelle en Mouvement (La Mecque)</h2>
+      <p>
+        Shader dessin animé façon Zelda (cel-shading + ombres bleutées), ombres de nuages géants qui défilent sur la rue et les murs,
+        guirlandes courbées avec fanions en tissu au vent, palmiers animés, poussières dorées dans l'air, fumée du grill et comptoir bois.
+      </p>
+      <div class="video-grid">
+        <div class="video-box">
+          <video controls autoplay muted loop playsinline preload="metadata" poster="mecque_wipe_poster.jpg">
+            <source src="mecque_dinguerie_wipe.mp4" type="video/mp4" />
+          </video>
+          <div class="video-cap">
+            <span>Comparaison en mouvement (AVANT → APRÈS)</span>
+            <a href="mecque_dinguerie_wipe.mp4" download>Télécharger MP4</a>
+          </div>
+        </div>
+        <div class="video-box">
+          <video controls autoplay muted loop playsinline preload="metadata" poster="mecque_apres_poster.jpg">
+            <source src="mecque_dinguerie_apres.mp4" type="video/mp4" />
+          </video>
+          <div class="video-cap">
+            <span>Plein écran — APRÈS (Pack Dinguerie)</span>
+            <a href="mecque_dinguerie_apres.mp4" download>Télécharger MP4</a>
+          </div>
+        </div>
+      </div>
+      <div class="features-strip">
+        <span class="f-pill">Shader Zelda / Cel-Shading</span>
+        <span class="f-pill">Ombres de nuages mobiles</span>
+        <span class="f-pill">Fanions en tissu au vent</span>
+        <span class="f-pill">Palmiers au vent</span>
+        <span class="f-pill">Poussières dorées &amp; fumée</span>
+        <span class="f-pill">Comptoir bois &amp; ombres au sol</span>
+      </div>
+    </section>
+
+    <section class="legend">
+      <div class="legend-card">
+        <h2>Proposition 1 — Apaisant &amp; Lumineux</h2>
+        <p>
+          Passage au tonemapping <strong>AgX</strong> (fini le sable orange agressif qui faisait mal aux yeux et les murs brûlés),
+          léger rebond de lumière du sable + brume douce. <strong>Coût perf ≈ 0 %</strong> (100 % fluide Web + téléphone).
+        </p>
+      </div>
+      <div class="legend-card">
+        <h2>Proposition 2 — Cinéma / Zelda Sculpté (Recommandée)</h2>
+        <p>
+          Tout de la Prop 1 + <strong>soleil plus sculptural</strong>, ombres bleu-lilas douces, <strong>ombres au sol sous chaque personnage</strong>,
+          <strong>brume dorée 3 plans</strong> sur les montagnes, léger halo lumineux sur Adam/PNJ et nuances subtiles sur les maisons.
+        </p>
+      </div>
+    </section>
+
+    <!-- SCENE 1 -->
+    <article class="scene-card" data-scene="02_mecque_rue">
+      <div class="scene-top">
+        <h2 class="scene-title">1. Grande Avenue &amp; Marché de La Mecque</h2>
+        <div class="tabs">
+          <button class="tab-btn" data-target="1_prop1">Comparer avec Prop 1</button>
+          <button class="tab-btn active" data-target="2_prop2">Comparer avec Prop 2</button>
+        </div>
+      </div>
+      <div class="compare">
+        <img class="img-before" src="02_mecque_rue_0_avant.jpg" alt="La Mecque Avant" />
+        <div class="after-wrap">
+          <img class="img-after" src="02_mecque_rue_2_prop2.jpg" alt="La Mecque Après" />
+        </div>
+        <span class="pill pill-left">AVANT (Actuel)</span>
+        <span class="pill pill-right">APRÈS (Prop 2)</span>
+        <div class="divider"></div>
+        <div class="handle">↔</div>
+      </div>
+      <p class="hint">Glisse gauche / droite sur l'image • Regarde surtout le sable, les maisons blanches, Adam et les montagnes au fond.</p>
+    </article>
+
+    <!-- SCENE 2 -->
+    <article class="scene-card" data-scene="03_place_arche">
+      <div class="scene-top">
+        <h2 class="scene-title">2. Place &amp; Grande Arche (Adam + Marchands)</h2>
+        <div class="tabs">
+          <button class="tab-btn" data-target="1_prop1">Comparer avec Prop 1</button>
+          <button class="tab-btn active" data-target="2_prop2">Comparer avec Prop 2</button>
+        </div>
+      </div>
+      <div class="compare">
+        <img class="img-before" src="03_place_arche_0_avant.jpg" alt="Place Arche Avant" />
+        <div class="after-wrap">
+          <img class="img-after" src="03_place_arche_2_prop2.jpg" alt="Place Arche Après" />
+        </div>
+        <span class="pill pill-left">AVANT (Actuel)</span>
+        <span class="pill pill-right">APRÈS (Prop 2)</span>
+        <div class="divider"></div>
+        <div class="handle">↔</div>
+      </div>
+      <p class="hint">Regarde la profondeur des montagnes, les ombres sous les pieds des personnages et le relief des visages.</p>
+    </article>
+
+    <!-- SCENE 3 -->
+    <article class="scene-card" data-scene="01_campement">
+      <div class="scene-top">
+        <h2 class="scene-title">3. Campement du Désert (Départ)</h2>
+        <div class="tabs">
+          <button class="tab-btn" data-target="1_prop1">Comparer avec Prop 1</button>
+          <button class="tab-btn active" data-target="2_prop2">Comparer avec Prop 2</button>
+        </div>
+      </div>
+      <div class="compare">
+        <img class="img-before" src="01_campement_0_avant.jpg" alt="Campement Avant" />
+        <div class="after-wrap">
+          <img class="img-after" src="01_campement_2_prop2.jpg" alt="Campement Après" />
+        </div>
+        <span class="pill pill-left">AVANT (Actuel)</span>
+        <span class="pill pill-right">APRÈS (Prop 2)</span>
+        <div class="divider"></div>
+        <div class="handle">↔</div>
+      </div>
+      <p class="hint">Regarde le contraste beaucoup plus reposant pour les yeux sur le sable + la brume sur les montagnes au loin.</p>
+    </article>
+
+    <div class="note-box">
+      <strong>Et encore au-delà :</strong> ce que tu vois ici tourne déjà <strong>dans le navigateur web</strong> sans changer aucun modèle 3D.
+      Si tu veux pousser encore plus loin ensuite (étape 2), on pourra aussi remplacer les 3–4 objets encore « blocs simples » (ex. les bûches du feu de camp, les panneaux en bois plat) et exporter en <strong>vraie appli Android / iOS</strong> pour des ombres et une fluidité encore au-dessus.
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.scene-card').forEach((card) => {
+      const scene = card.dataset.scene;
+      const box = card.querySelector('.compare');
+      const afterWrap = card.querySelector('.after-wrap');
+      const afterImg = card.querySelector('.img-after');
+      const divider = card.querySelector('.divider');
+      const handle = card.querySelector('.handle');
+      const rightPill = card.querySelector('.pill-right');
+
+      let dragging = false;
+      function setPos(clientX) {
+        const r = box.getBoundingClientRect();
+        const pct = Math.max(0, Math.min(100, ((clientX - r.left) / r.width) * 100));
+        afterWrap.style.clipPath = `inset(0 0 0 ${pct}%)`;
+        divider.style.left = pct + '%';
+        handle.style.left = pct + '%';
+      }
+
+      box.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        box.setPointerCapture(e.pointerId);
+        setPos(e.clientX);
+      });
+      box.addEventListener('pointermove', (e) => {
+        if (dragging) setPos(e.clientX);
+      });
+      box.addEventListener('pointerup', () => { dragging = false; });
+      box.addEventListener('pointercancel', () => { dragging = false; });
+
+      card.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          card.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const t = btn.dataset.target;
+          afterImg.src = `${scene}_${t}.jpg`;
+          rightPill.textContent = t === '1_prop1' ? 'APRÈS (Prop 1)' : 'APRÈS (Prop 2)';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

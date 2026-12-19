@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Propositions Visage — Plus réaliste &amp; stylé (Dessin animé)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#1c120c;--card:#281911;--border:#4f3321;--cream:#fff3dd;--muted:#d9b995;--gold:#f39c38;}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(circle at top,#331e12 0%,var(--bg) 60%);color:var(--cream);font-family:'Nunito',system-ui,sans-serif;line-height:1.45}
+  header{max-width:1100px;margin:0 auto;padding:26px 16px 12px;text-align:center}
+  h1{font-family:'Fredoka',sans-serif;font-size:clamp(24px,4.5vw,38px);margin:0 0 6px}
+  p.sub{margin:0 auto;max-width:650px;color:var(--muted);font-size:15px;font-weight:700}
+  main{max-width:1100px;margin:0 auto;padding:16px 14px 48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  article{background:var(--card);border:2px solid var(--border);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s}
+  article.rec{border-color:var(--gold);box-shadow:0 0 0 1px rgba(243,156,56,.4),0 14px 32px rgba(0,0,0,.4)}
+  article img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;cursor:zoom-in;background:#120b07}
+  .body{padding:14px 15px 16px;display:flex;flex-direction:column;gap:6px}
+  .tag{align-self:flex-start;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:#3a2417;color:#f7c27d;border:1px solid #694127}
+  article.rec .tag{background:var(--gold);color:#2b1405;border-color:var(--gold)}
+  h2{font-family:'Fredoka',sans-serif;font-size:20px;margin:2px 0 0}
+  .desc{margin:0;color:var(--muted);font-size:14px;font-weight:700}
+  .lb{position:fixed;inset:0;background:rgba(10,6,3,.94);display:none;align-items:center;justify-content:center;padding:14px;z-index:99;cursor:zoom-out}
+  .lb.open{display:flex}
+  .lb img{max-width:96vw;max-height:92vh;border-radius:14px}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 32px;font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <h1>3 pistes de visage : plus réaliste &amp; stylé (dessin animé)</h1>
+  <p class="sub">Touche une image pour zoomer en plein écran, puis dis-moi laquelle tu préfères (1, 2 ou 3) — ou un mix des deux !</p>
+</header>
+<main>
+  <article>
+    <img src="img/avant.jpg" alt="Visage actuel">
+    <div class="body">
+      <span class="tag">Actuel (en jeu)</span>
+      <h2>Référence actuelle</h2>
+      <p class="desc">Forme de tête très ronde / enfantine, nez et joues très rouges, textures simples.</p>
+    </div>
+  </article>
+  <article>
+    <img src="img/opt1_pixar.jpg" alt="Option 1 Pixar peaufiné">
+    <div class="body">
+      <span class="tag">Option 1 · Même silhouette</span>
+      <h2>Pixar / DreamWorks peaufiné</h2>
+      <p class="desc">Garde le visage rond et doux actuel, mais avec des yeux, cheveux et peau beaucoup plus propres et réalistes.</p>
+    </div>
+  </article>
+  <article>
+    <img src="img/opt2_arcane.jpg" alt="Option 2 Style peint cinématique">
+    <div class="body">
+      <span class="tag">Option 2 · Style peint</span>
+      <h2>Cinématique peint (Arcane)</h2>
+      <p class="desc">Coup de pinceau stylé, regard plus malicieux et vivant, vraie patte artistique dessin animé moderne.</p>
+    </div>
+  </article>
+  <article class="rec">
+    <img src="img/opt3_heros.jpg" alt="Option 3 Héros semi-réaliste animé">
+    <div class="body">
+      <span class="tag">Option 3 · Recommandée ★</span>
+      <h2>Héros semi-réaliste animé</h2>
+      <p class="desc">Traits plus fins et sculptés d'un vrai garçon de 10–12 ans, fini l'effet bébé : hyper stylé, charismatique et 100 % film d'animation.</p>
+    </div>
+  </article>
+</main>
+<footer>Une fois ton choix validé, je peux te générer la fiche complète (face + corps entier fond neutre) prête à passer en 3D sur Meshy / Tripo / Rodin pour l'intégrer dans Sira !</footer>
+<div class="lb" id="lb" onclick="this.classList.remove('open')"><img id="lb-img" alt=""></div>
+<script>
+document.querySelectorAll('article img').forEach(i=>i.addEventListener('click',()=>{document.getElementById('lb-img').src=i.src;document.getElementById('lb').classList.add('open')}));
+</script>
+</body>
+</html>
