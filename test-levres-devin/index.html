@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sira v2 — Test Lèvres 3D sur Le Devin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#18100a;--card:#251810;--border:#503320;--cream:#fff3dd;--muted:#d9ba9d;--gold:#f49d37;--ok:#34c77b;}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(circle at top,#382012 0%,var(--bg) 520px);color:var(--cream);font-family:'Nunito',system-ui,sans-serif;line-height:1.45;padding:18px 14px 48px}
+  main{max-width:920px;margin:0 auto}
+  header{text-align:center;margin-bottom:20px}
+  .pill{display:inline-block;background:rgba(52,199,123,.14);border:1.5px solid var(--ok);color:#8af0b7;font-size:12px;font-weight:800;padding:4px 12px;border-radius:999px;margin-bottom:8px}
+  h1{font-family:'Fredoka',sans-serif;font-size:clamp(24px,5vw,38px);margin:4px 0 8px}
+  p.sub{margin:0 auto;max-width:680px;color:var(--muted);font-size:15px;font-weight:700}
+  .card{background:var(--card);border:2px solid var(--border);border-radius:20px;padding:16px;margin-bottom:18px;box-shadow:0 12px 26px rgba(0,0,0,.35)}
+  h2{font-family:'Fredoka',sans-serif;font-size:21px;margin:0 0 10px;color:#ffd89b}
+  .vid-wrap{max-width:480px;margin:0 auto;border-radius:16px;overflow:hidden;border:2px solid #6b4328;background:#120b07}
+  video,img.anim{width:100%;display:block}
+  .quote{text-align:center;margin:12px auto 0;max-width:480px;background:#331f13;border:1.5px solid #6b4328;border-radius:14px;padding:10px 14px;font-size:15px;font-weight:800;color:#ffe6a3}
+  .sheet{width:100%;border-radius:14px;border:1.5px solid #593722;display:block}
+  .note{margin:10px 0 0;color:var(--muted);font-size:13.5px;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="pill">100 % VRAI RENDU 3D GODOT 4.7 · +0 Ko sur le .glb · 60 FPS mobile</span>
+    <h1>Test Lèvres 3D — Le Devin (h6.glb)</h1>
+    <p class="sub">Synchronisation temps réel des syllabes (A / O / E / fermé), mâchoire + barbe qui bougent en 3D, dents, langue, sourcils et clignements des yeux.</p>
+  </header>
+
+  <section class="card">
+    <h2>1. Le Devin qui parle en vraie 3D (boucle animée)</h2>
+    <div class="vid-wrap">
+      <video autoplay loop muted playsinline controls poster="apres_A.jpg">
+        <source src="devin_parle.mp4" type="video/mp4">
+      </video>
+    </div>
+    <p class="quote">« Je vois ton avenir… approche, jeune voyageur ! Cinq dirhams et les étoiles te diront tout ! »</p>
+  </section>
+
+  <section class="card">
+    <h2>2. Comparatif Avant (jeu actuel) vs Après (boosté Pixar)</h2>
+    <img class="sheet" src="sheet_compare.jpg" alt="Comparatif Avant / Après poses A, O, E">
+    <p class="note">Haut : shader actuel du jeu (ouverture plus timide, intérieur pâle). Bas : nouvelle version calibrée (+35 % de mouvement de mâchoire/barbe en 3D, cavité chaude plus lisible sur téléphone, lèvre inférieure volumineuse, O arrondi en 3D).</p>
+  </section>
+</main>
+</body>
+</html>
