@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Sira v2 — Test Lèvres 3D sur Le Devin</title>
+<title>Sira v2 — Test 4 Émotions + Lèvres 3D sur Le Devin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
@@ -20,34 +20,32 @@
   .card{background:var(--card);border:2px solid var(--border);border-radius:20px;padding:16px;margin-bottom:18px;box-shadow:0 12px 26px rgba(0,0,0,.35)}
   h2{font-family:'Fredoka',sans-serif;font-size:21px;margin:0 0 10px;color:#ffd89b}
   .vid-wrap{max-width:480px;margin:0 auto;border-radius:16px;overflow:hidden;border:2px solid #6b4328;background:#120b07}
-  video,img.anim{width:100%;display:block}
-  .quote{text-align:center;margin:12px auto 0;max-width:480px;background:#331f13;border:1.5px solid #6b4328;border-radius:14px;padding:10px 14px;font-size:15px;font-weight:800;color:#ffe6a3}
+  video{width:100%;display:block}
+  .dl{display:inline-block;margin-top:12px;background:var(--gold);color:#291305;font-weight:800;text-decoration:none;padding:9px 18px;border-radius:999px;font-size:14px}
   .sheet{width:100%;border-radius:14px;border:1.5px solid #593722;display:block}
-  .note{margin:10px 0 0;color:var(--muted);font-size:13.5px;font-weight:700}
 </style>
 </head>
 <body>
 <main>
   <header>
-    <span class="pill">100 % VRAI RENDU 3D GODOT 4.7 · +0 Ko sur le .glb · 60 FPS mobile</span>
-    <h1>Test Lèvres 3D — Le Devin (h6.glb)</h1>
-    <p class="sub">Synchronisation temps réel des syllabes (A / O / E / fermé), mâchoire + barbe qui bougent en 3D, dents, langue, sourcils et clignements des yeux.</p>
+    <span class="pill">100 % VRAI RENDU 3D GODOT 4.7 · MÊME MODÈLE h6.glb (+0 Ko)</span>
+    <h1>4 Émotions + Lèvres 3D — Le Devin</h1>
+    <p class="sub">Normal (sans sourire forcé) → Énervé (sourcils froncés, regard dur, bouche vers le bas) → Inquiet → Joyeux. Tout en temps réel GPU à 60 FPS.</p>
   </header>
 
-  <section class="card">
-    <h2>1. Le Devin qui parle en vraie 3D (boucle animée)</h2>
+  <section class="card" style="text-align:center">
+    <h2>1. Vidéo MP4 — Les 4 émotions enchaînées</h2>
     <div class="vid-wrap">
-      <video autoplay loop muted playsinline controls poster="apres_A.jpg">
-        <source src="devin_parle.mp4" type="video/mp4">
+      <video autoplay loop muted playsinline controls>
+        <source src="devin_emotions.mp4" type="video/mp4">
       </video>
     </div>
-    <p class="quote">« Je vois ton avenir… approche, jeune voyageur ! Cinq dirhams et les étoiles te diront tout ! »</p>
+    <a class="dl" href="devin_emotions.mp4" target="_blank">Ouvrir le MP4 directement</a>
   </section>
 
   <section class="card">
-    <h2>2. Comparatif Avant (jeu actuel) vs Après (boosté Pixar)</h2>
-    <img class="sheet" src="sheet_compare.jpg" alt="Comparatif Avant / Après poses A, O, E">
-    <p class="note">Haut : shader actuel du jeu (ouverture plus timide, intérieur pâle). Bas : nouvelle version calibrée (+35 % de mouvement de mâchoire/barbe en 3D, cavité chaude plus lisible sur téléphone, lèvre inférieure volumineuse, O arrondi en 3D).</p>
+    <h2>2. Planche des 4 émotions (Repos vs Parole)</h2>
+    <img class="sheet" src="sheet_emotions.jpg" alt="Planche 4 émotions Le Devin">
   </section>
 </main>
 </body>
