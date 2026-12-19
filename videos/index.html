@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIRA — Clips Vidéo de Présentation (LaunchGood)</title>
+  <style>
+    :root {
+      --bg: #1c0f08;
+      --card: #29160c;
+      --border: #d9a441;
+      --gold: #f7d98b;
+      --cream: #fff5df;
+      --muted: #d7be98;
+      --crimson: #8d1c16;
+      --teal: #1e9e9b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 24px 16px 64px;
+      background: radial-gradient(ellipse at 50% 0%, #4b210e 0%, var(--bg) 55%);
+      color: var(--cream);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 32px; }
+    h1 {
+      margin: 0 0 8px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(28px, 5vw, 44px);
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      text-shadow: 0 3px 12px rgba(0,0,0,0.65);
+    }
+    .sub {
+      display: inline-block;
+      background: linear-gradient(180deg, #9c231a, #6b130e);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--cream);
+    }
+    .hero-card {
+      background: linear-gradient(180deg, #321b0f, var(--card));
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 32px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+    }
+    .hero-card h2 { margin: 0 0 6px; color: var(--gold); font-size: 20px; }
+    .meta { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1.5px solid rgba(217, 164, 65, 0.55);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.38);
+    }
+    video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      display: block;
+    }
+    .body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 8px;
+    }
+    .title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .card h3 { margin: 0; font-size: 17px; color: var(--gold); }
+    .badge {
+      font-size: 12px; font-weight: 700;
+      background: rgba(30, 158, 155, 0.2);
+      border: 1px solid rgba(30, 158, 155, 0.6);
+      color: #8bf0ec;
+      padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+    }
+    .desc { margin: 0; font-size: 14px; color: var(--cream); opacity: 0.92; }
+    .cue { margin: 0; font-size: 13px; color: var(--muted); font-style: italic; }
+    .actions {
+      margin-top: auto;
+      padding-top: 10px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      text-decoration: none; font-weight: 800; font-size: 14px;
+      padding: 9px 16px; border-radius: 10px; cursor: pointer;
+    }
+    .btn-gold {
+      background: linear-gradient(180deg, #f8d878, #d49425);
+      color: #2c1405;
+      border: 1px solid #ffeeb0;
+    }
+    .btn-ghost {
+      background: rgba(255, 245, 223, 0.08);
+      color: var(--cream);
+      border: 1px solid rgba(217, 164, 65, 0.45);
+    }
+    .btn:hover { filter: brightness(1.08); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>SIRA — CLIPS DE PRÉSENTATION</h1>
+      <div class="sub">1280×720 • 30 FPS • H.264 MP4 • ZÉRO BOUTON DEV</div>
+    </header>
+
+    <section class="hero-card">
+      <h2>00. Montage aperçu complet (les 7 séquences bout à bout)</h2>
+      <p class="meta">71,6 secondes — idéal pour tout visionner d'un coup sur téléphone ou PC avant le montage final.</p>
+      <video controls playsinline preload="metadata" poster="thumbs/00_montage_apercu_complet.jpg" src="00_montage_apercu_complet.mp4"></video>
+      <div class="actions">
+        <a class="btn btn-gold" href="00_montage_apercu_complet.mp4" download>⬇ Télécharger le montage complet (.mp4)</a>
+        <a class="btn btn-ghost" href="00_montage_apercu_complet.mp4" target="_blank">Ouvrir en plein écran</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <video controls playsinline preload="metadata" poster="thumbs/01_ecran_titre_et_desert.jpg" src="01_ecran_titre_et_desert.mp4"></video>
+        <div class="body">
+          <div class="title-row"><h3>1. Écran titre &amp; Désert</h3><span class="badge">6,6 s • 6,8 Mo</span></div>
+          <p class="desc">Écran titre SIRA (Option 2) puis exploration d'Adam &amp; Plume au campement bédouin ensoleillé.</p>
+          <p class="cue">Script : « Seerah is a real 3D adventure for kids… That boy is Adam. »</p>
+          <div class="actions">
+            <a class="btn btn-gold" href="01_ecran_titre_et_desert.mp4" download>⬇ Télécharger .mp4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <video controls playsinline preload="metadata" poster="thumbs/02_arnaque_gigot_balance.jpg" src="02_arnaque_gigot_balance.mp4"></video>
+        <div class="body">
+          <div class="title-row"><h3>2. L'arnaque au gigot</h3><span class="badge">11,7 s • 8,0 Mo</span></div>
+          <p class="desc">Le vendeur pose la main sur la balance — zoom net sur sa main quand Plume le démasque.</p>
+          <p class="cue">Script : « He finds friends, injustice… »</p>
+          <div class="actions">
+            <a class="btn btn-gold" href="02_arnaque_gigot_balance.mp4" download>⬇ Télécharger .mp4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <video controls playsinline preload="metadata" poster="thumbs/03_pierre_noire.jpg" src="03_pierre_noire.mp4"></video>
+        <div class="body">
+          <div class="title-row"><h3>3. La Pierre Noire</h3><span class="badge">14,9 s • 13 Mo</span></div>
+          <p class="desc">Dispute des 4 clans, arrivée de la lumière dorée pure (SAW), manteau tendu et pose solennelle à la Kaaba.</p>
+          <p class="cue">Script : « …like the placing of the Black Stone / only a golden light. »</p>
+          <div class="actions">
+            <a class="btn btn-gold" href="03_pierre_noire.mp4" download>⬇ Télécharger .mp4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <video controls playsinline preload="metadata" poster="thumbs/04_boycott_adam_et_plume.jpg" src="04_boycott_adam_et_plume.mp4"></video>
+        <div class="body">
+          <div class="title-row"><h3>4. Mini-jeu du Boycott</h3><span class="badge">10,0 s • 18 Mo</span></div>
+          <p class="desc">Duo Adam &amp; Plume 3D de nuit dans le souk : vol de Plume, distraction des gardes et ravitaillement.</p>
+          <p class="cue">Script : « Then come the hardest days… »</p>
+          <div class="actions">
+            <a class="btn btn-gold" href="04_boycott_adam_et_plume.mp4" download>⬇ Télécharger .mp4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <video controls playsinline preload="metadata" poster="thumbs/05_course_dromadaire.jpg" src="05_course_dromadaire.mp4"></video>
+        <div class="body">
+          <div class="title-row"><h3>5. Course de dromadaire</h3><span class="badge">11,4 s • 21 Mo</span></div>
+          <p class="desc">Galop dynamique dans le canyon, esquives, dépassement des rivaux (1er/3) et combo de pièces d'or.</p>
+          <p class="cue">Script : « …race camels… mini-games all along the story. »</p>
+          <div class="actions">
+            <a class="btn btn-gold" href="05_course_dromadaire.mp4" download>⬇ Télécharger .mp4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <video controls playsinline preload="metadata" poster="thumbs/06_glisse_dunes_hira.jpg" src="06_glisse_dunes_hira.mp4"></video>
+        <div class="body">
+          <div class="title-row"><h3>6. Glisse sur les dunes (Hirâ)</h3><span class="badge">9,0 s • 17 Mo</span></div>
+          <p class="desc">Descente au coucher du soleil sur la planche en cèdre poursuivis par les loups, anneaux dorés &amp; turbo.</p>
+          <p class="cue">Script : « …slide down the dunes… »</p>
+          <div class="actions">
+            <a class="btn btn-gold" href="06_glisse_dunes_hira.mp4" download>⬇ Télécharger .mp4</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <video controls playsinline preload="metadata" poster="thumbs/07_mecque_et_kaaba_exploration.jpg" src="07_mecque_et_kaaba_exploration.mp4"></video>
+        <div class="body">
+          <div class="title-row"><h3>7. La Mecque &amp; Kaaba</h3><span class="badge">8,1 s • 17 Mo</span></div>
+          <p class="desc">Course vivante dans la grande rue de La Mecque puis panorama ensoleillé sur l'esplanade de la Kaaba.</p>
+          <p class="cue">Script : « …finds himself in the time of the Prophet (SAW). »</p>
+          <div class="actions">
+            <a class="btn btn-gold" href="07_mecque_et_kaaba_exploration.mp4" download>⬇ Télécharger .mp4</a>
+          </div>
+        </div>
+      </article>
+    </section>
+  </div>
+</body>
+</html>

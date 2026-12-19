@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sira v2 — Refonte des 4 Mini-Jeux (Jours 1–3)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#fdf0d7;
+    --card:#fffaf0;
+    --ink:#502610;
+    --muted:#7d4d2c;
+    --gold:#e87928;
+    --gold-dark:#b85110;
+    --teal:#1c8f88;
+    --border:#ecd0a4;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:linear-gradient(180deg,#fce7be 0%,var(--cream) 220px,#f9e8c8 100%);
+    color:var(--ink);
+    font-family:'Nunito',system-ui,sans-serif;
+    line-height:1.5;
+  }
+  header{
+    max-width:1080px;
+    margin:0 auto;
+    padding:28px 18px 18px;
+    text-align:center;
+  }
+  .badge{
+    display:inline-block;
+    background:#fff4dc;
+    border:2px solid var(--border);
+    color:var(--gold-dark);
+    font-weight:800;
+    font-size:13px;
+    padding:5px 14px;
+    border-radius:999px;
+    letter-spacing:.3px;
+  }
+  h1{
+    font-family:'Fredoka',system-ui,sans-serif;
+    font-size:clamp(28px,5vw,44px);
+    margin:12px 0 8px;
+    line-height:1.12;
+    color:#5d290c;
+  }
+  .sub{
+    max-width:680px;
+    margin:0 auto 20px;
+    color:var(--muted);
+    font-size:16px;
+    font-weight:700;
+  }
+  .cta-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    justify-content:center;
+    margin-bottom:10px;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    text-decoration:none;
+    font-family:'Fredoka',sans-serif;
+    font-size:17px;
+    padding:12px 22px;
+    border-radius:16px;
+    color:#fff;
+    background:linear-gradient(180deg,#f59338,var(--gold));
+    box-shadow:0 5px 0 var(--gold-dark),0 10px 20px rgba(110,52,22,.16);
+    transition:transform .12s;
+  }
+  .btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--gold-dark)}
+  .btn.alt{
+    background:linear-gradient(180deg,#28a9a0,var(--teal));
+    box-shadow:0 5px 0 #11625d,0 10px 20px rgba(17,98,93,.16);
+  }
+  nav.tabs{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    justify-content:center;
+    margin:18px auto 0;
+  }
+  nav.tabs a{
+    text-decoration:none;
+    background:#fffaf0;
+    border:2px solid var(--border);
+    color:var(--ink);
+    font-weight:800;
+    font-size:14px;
+    padding:7px 14px;
+    border-radius:999px;
+  }
+  main{
+    max-width:1080px;
+    margin:0 auto;
+    padding:10px 16px 60px;
+    display:grid;
+    gap:28px;
+  }
+  section.card{
+    background:var(--card);
+    border:2px solid var(--border);
+    border-radius:24px;
+    padding:22px 20px 24px;
+    box-shadow:0 12px 30px rgba(110,52,22,.08);
+  }
+  .sec-head{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:8px;
+    margin-bottom:10px;
+  }
+  h2{
+    font-family:'Fredoka',sans-serif;
+    font-size:clamp(22px,3.6vw,29px);
+    margin:0;
+    color:#662d0e;
+  }
+  .pill{
+    font-size:12px;
+    font-weight:800;
+    background:#fef0d0;
+    border:1.5px solid #e6c080;
+    color:#8c4812;
+    padding:4px 10px;
+    border-radius:999px;
+  }
+  ul.pts{
+    margin:10px 0 18px;
+    padding-left:20px;
+    color:#5d341a;
+    font-size:15px;
+    font-weight:700;
+  }
+  ul.pts li{margin:4px 0}
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:14px;
+    align-items:start;
+  }
+  figure{
+    margin:0;
+    background:#fff;
+    border:2px solid #f0dac0;
+    border-radius:16px;
+    overflow:hidden;
+    cursor:pointer;
+    transition:transform .14s,box-shadow .14s;
+  }
+  figure:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(80,38,16,.12)}
+  figure img{
+    width:100%;
+    height:auto;
+    display:block;
+    background:#26160b;
+  }
+  figure.portrait{
+    max-width:290px;
+    margin:0 auto;
+  }
+  figcaption{
+    padding:9px 12px;
+    font-size:13px;
+    font-weight:800;
+    color:var(--muted);
+    background:#fffaf2;
+    border-top:1px solid #f2dfc4;
+  }
+  .lightbox{
+    position:fixed;
+    inset:0;
+    background:rgba(24,13,6,.92);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:16px;
+    z-index:99;
+    cursor:zoom-out;
+  }
+  .lightbox.open{display:flex}
+  .lightbox img{
+    max-width:96vw;
+    max-height:92vh;
+    border-radius:12px;
+    box-shadow:0 20px 60px rgba(0,0,0,.5);
+  }
+  footer{
+    text-align:center;
+    color:var(--muted);
+    font-size:13px;
+    font-weight:700;
+    padding:10px 16px 36px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <span class="badge">Rendus Godot 4.7 réels · PC &amp; Mobile Portrait</span>
+  <h1>Refonte des 4 Mini-Jeux — Sira v2</h1>
+  <p class="sub">Captures réelles issues du jeu (aucune maquette truquée) : Course de Dromadaire, Surf sur les Dunes, Combat &amp; Roulade des Caravaniers, et Mission Plume + 4 Trésors Secrets de La Mecque.</p>
+  <div class="cta-row">
+    <a class="btn" href="../atelier/">▶ Tester la Preview Dev (Atelier)</a>
+    <a class="btn alt" href="../">▶ Tester la Preview Joueur</a>
+  </div>
+  <nav class="tabs">
+    <a href="#dromadaire">1. Course Dromadaire</a>
+    <a href="#dunes">2. Surf sur les Dunes</a>
+    <a href="#combat">3. Combat Roulade</a>
+    <a href="#plume">4. Plume &amp; 4 Trésors</a>
+  </nav>
+</header>
+
+<main>
+  <section class="card" id="dromadaire">
+    <div class="sec-head">
+      <h2>1. Course de Dromadaire — Galop fluide &amp; ligne d'arrivée propre</h2>
+      <span class="pill">scripts/course_dromadaire.gd</span>
+    </div>
+    <ul class="pts">
+      <li>Changement de voie fluide (glisse lissée, roulis, virage naturel, poussière aux sabots — fini la téléportation instantanée et le clignotement).</li>
+      <li>Caméra plus haute et plus large pour anticiper loin, moitié moins d'obstacles, plus tremplins en bois + arcs de pièces, tapis turbo turquoise-or et flaques d'oasis.</li>
+      <li>Zéro obstacle sur les 68 derniers mètres ni après l'arche <strong>ARRIVÉE</strong> + confettis et ralenti festif à la victoire.</li>
+    </ul>
+    <div class="grid">
+      <figure><img src="img/01_camel_lane_glide_pc.jpg" alt="Glisse fluide entre voies"><figcaption>Glisse fluide + inclinaison + tremplin &amp; tapis turbo</figcaption></figure>
+      <figure><img src="img/02_camel_ramp_jump_pc.jpg" alt="Super saut sur tremplin"><figcaption>SUPER SAUT sur tremplin vers l'arc de pièces</figcaption></figure>
+      <figure><img src="img/03_camel_finish_clean_pc.jpg" alt="Ligne d'arrivée dégagée"><figcaption>Arche ARRIVÉE lisible, zéro obstacle devant ni après</figcaption></figure>
+      <figure class="portrait"><img src="img/04_camel_portrait.jpg" alt="Vue mobile portrait course dromadaire"><figcaption>Vérification Mobile Portrait (contrôles tactiles propres)</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card" id="dunes">
+    <div class="sec-head">
+      <h2>2. Surf sur les Dunes — Style Alto's Odyssey / Tiny Wings</h2>
+      <span class="pill">minijeux/glisse_dunes/</span>
+    </div>
+    <ul class="pts">
+      <li>Vagues de dunes plus creusées et tremplins naturels pour décoller très haut avec le papa.</li>
+      <li>Vrais saltos arrière 360° en l'air (maintenir Sauter : <strong>SALTO !</strong>, <strong>DOUBLE SALTO !!</strong>, <strong>SUPER BOOST xN</strong>) et gamelles drôles dans le sable avec reprise rapide (1 s) si on atterrit sur la tête.</li>
+      <li>6 vrais Anneaux d'Or fonctionnels dans le ciel (+5 dirhams, méga boost avant/haut, combo, étincelles — fini les cercles décoratifs vides) + plaques de sable mou collées à la pente + dirhams ajoutés à la bourse d'Adam.</li>
+    </ul>
+    <div class="grid">
+      <figure><img src="img/05_dunes_sky_ring_pc.jpg" alt="Anneau d'or fonctionnel"><figcaption>Anneau d'Or fonctionnel (+5 dirhams &amp; Turbo)</figcaption></figure>
+      <figure><img src="img/06_dunes_backflip_pc.jpg" alt="Salto arrière 360°"><figcaption>Salto arrière 360° en plein saut au-dessus des dunes</figcaption></figure>
+      <figure><img src="img/07_dunes_wipeout_pc.jpg" alt="Gamelle cartoon"><figcaption>GAMELLE !! drôle avec reprise fluide en 1 seconde</figcaption></figure>
+      <figure><img src="img/08_dunes_victory_pc.jpg" alt="Victoire surf dunes"><figcaption>Écran de victoire complet (temps, dirhams, anneaux, saltos)</figcaption></figure>
+      <figure class="portrait"><img src="img/09_dunes_portrait.jpg" alt="Vue mobile portrait dunes"><figcaption>Vérification Mobile Portrait (boutons Gauche / Droite / Saut)</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card" id="combat">
+    <div class="sec-head">
+      <h2>3. Combat des Caravaniers — Vraie roulade au sol &amp; micro-ralenti</h2>
+      <span class="pill">scripts/combat_caravaniers.gd</span>
+    </div>
+    <ul class="pts">
+      <li>Esquive remplacée par une vraie roulade au sol fluide à 360° avec nuage de sable doré.</li>
+      <li>Micro-ralenti stylé au timing parfait (<code>time_scale = 0.28</code> pendant 0,26 s, toujours restauré proprement à <code>1.0</code>).</li>
+      <li>Tapis rouge-or + flèche triangle ultra lisible 1 s avant la charge, étourdissement avec étoiles dorées tournoyantes (2,6 s pour riposter), 20–30 dirhams de récompense et zéro bouton qui chevauche ESQUIVE / SUPER ! sur mobile.</li>
+    </ul>
+    <div class="grid">
+      <figure><img src="img/10_combat_telegraph_pc.jpg" alt="Télégraphe de charge"><figcaption>Zone de charge rouge-or + flèche nette avant l'attaque</figcaption></figure>
+      <figure><img src="img/11_combat_roulade_pc.jpg" alt="Roulade au sol"><figcaption>Vraie roulade 360° + nuage de sable &amp; micro-ralenti</figcaption></figure>
+      <figure><img src="img/12_combat_dizzy_stars_pc.jpg" alt="Étoiles étourdies"><figcaption>Caravanier étourdi (étoiles dorées) → fenêtre SUPER !</figcaption></figure>
+      <figure class="portrait"><img src="img/13_combat_portrait.jpg" alt="Vue mobile portrait combat"><figcaption>Vérification Mobile Portrait (zéro chevauchement de boutons)</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card" id="plume">
+    <div class="sec-head">
+      <h2>4. Adieu les loups — Mission Plume au Mont Hirâ &amp; 4 Trésors Secrets</h2>
+      <span class="pill">journee_devin.gd · vol_plume.gd · pouvoirs.gd</span>
+    </div>
+    <ul class="pts">
+      <li>Tous les loups du Mont Hirâ ont été retirés définitivement.</li>
+      <li>Nouvelle mission logique : au pied de la falaise, le papa est bloqué en hauteur (panache de fumée visible) — Adam envoie Plume dans le ciel (boussole directionnelle + faisceau turquoise-or) pour le repérer, puis le sentier doré s'ouvre jusqu'à lui.</li>
+      <li>4 Trésors Secrets cachés sur les toits de La Mecque (faisceaux dorés visibles uniquement en vol avec Plume, +15 dirhams chacun, compteur <strong>Trésors X/4</strong> sauvegardé).</li>
+    </ul>
+    <div class="grid">
+      <figure><img src="img/14_plume_tresors_mecque_pc.jpg" alt="Trésors secrets sur les toits de La Mecque"><figcaption>Vol de Plume au-dessus de La Mecque : faisceaux dorés des 4 trésors secrets</figcaption></figure>
+      <figure><img src="img/15_plume_hira_scout_pc.jpg" alt="Mission repérage du papa au Mont Hirâ"><figcaption>Mission Mont Hirâ : Plume suit la boussole (↑ 27 m) vers le papa</figcaption></figure>
+    </div>
+  </section>
+</main>
+
+<footer>Sira v2 · Tous les textes FR + EN vérifiés (SAW : OK · ANGLAIS : OK · HISTOIRE OK · GUIDE OK) · Touche une image pour zoomer.</footer>
+
+<div class="lightbox" id="lb" onclick="this.classList.remove('open')"><img id="lb-img" alt=""></div>
+<script>
+  document.querySelectorAll('figure img').forEach(img=>{
+    img.addEventListener('click',()=>{
+      document.getElementById('lb-img').src=img.src;
+      document.getElementById('lb').classList.add('open');
+    });
+  });
+</script>
+</body>
+</html>

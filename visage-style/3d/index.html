@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rendu RÉEL 3D Godot 4.7 — Nouveau visage Mikhaïl (exp/visage-mikhail)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#19100a;--card:#261810;--border:#523421;--cream:#fff3dd;--muted:#ddbda0;--gold:#f49d37;--ok:#34c77b;}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(circle at top,#382012 0%,var(--bg) 62%);color:var(--cream);font-family:'Nunito',system-ui,sans-serif;line-height:1.45}
+  header{max-width:1120px;margin:0 auto;padding:24px 16px 12px;text-align:center}
+  .pill{display:inline-block;background:rgba(52,199,123,.14);border:1.5px solid var(--ok);color:#8af0b7;font-size:12px;font-weight:800;padding:4px 12px;border-radius:999px;margin-bottom:8px}
+  h1{font-family:'Fredoka',sans-serif;font-size:clamp(24px,4.6vw,38px);margin:4px 0 8px}
+  p.sub{margin:0 auto;max-width:700px;color:var(--muted);font-size:15px;font-weight:700}
+  main{max-width:1120px;margin:0 auto;padding:14px 14px 48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+  article{background:var(--card);border:2px solid var(--border);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+  article.hero{border-color:var(--gold);box-shadow:0 0 0 1px rgba(244,157,55,.4),0 16px 36px rgba(0,0,0,.45)}
+  article img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;cursor:zoom-in;background:#100905}
+  .body{padding:13px 15px 15px;display:flex;flex-direction:column;gap:5px}
+  .tag{align-self:flex-start;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:#3a2417;color:#f7c27d;border:1px solid #694127}
+  article.hero .tag{background:var(--gold);color:#2b1405;border-color:var(--gold)}
+  h2{font-family:'Fredoka',sans-serif;font-size:19px;margin:2px 0 0}
+  .desc{margin:0;color:var(--muted);font-size:14px;font-weight:700}
+  .lb{position:fixed;inset:0;background:rgba(10,6,3,.95);display:none;align-items:center;justify-content:center;padding:14px;z-index:99;cursor:zoom-out}
+  .lb.open{display:flex}
+  .lb img{max-width:96vw;max-height:92vh;border-radius:14px}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 32px;font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <span class="pill">100 % VRAI RENDU 3D GODOT 4.7 · Branche exp/visage-mikhail (4af6fce)</span>
+  <h1>Nouveau visage Mikhaïl — En vrai dans le jeu !</h1>
+  <p class="sub">Aucune retouche 2D sur les rendus « Après » : ce sont de vraies captures de <code>assets/npc/kid-a.glb</code> dans Godot 4.7 (rig Mixamo et animations 100 % intacts, yeux recentrés bien droits). Touche une image pour zoomer.</p>
+</header>
+<main>
+  <article>
+    <img src="img/avant_jeu.jpg" alt="Avant en jeu">
+    <div class="body">
+      <span class="tag">AVANT (en jeu)</span>
+      <h2>Ancien visage</h2>
+      <p class="desc">Nez/joues très rouges, yeux qui louchaient vers le nez, texture plate, cheveux noirs unis.</p>
+    </div>
+  </article>
+  <article>
+    <img src="img/cible.jpg" alt="Image cible validée">
+    <div class="body">
+      <span class="tag">CIBLE VALIDÉE</span>
+      <h2>Ta référence 100 %</h2>
+      <p class="desc">Le rendu Pixar/DreamWorks exact que tu as demandé (Option 1).</p>
+    </div>
+  </article>
+  <article class="hero">
+    <img src="img/apres_mecque_34.jpg" alt="Après vrai rendu 3D La Mecque 3/4">
+    <div class="body">
+      <span class="tag">APRÈS · VRAI JEU 3D ★</span>
+      <h2>En jeu — La Mecque (3/4 soir)</h2>
+      <p class="desc">Vrai rendu temps réel dans <code>chapitre1.tscn</code> au coucher du soleil : yeux droits, taches de rousseur, cils, sourcils et mèches détaillées !</p>
+    </div>
+  </article>
+  <article class="hero">
+    <img src="img/apres_mecque_face.jpg" alt="Après vrai rendu 3D La Mecque face">
+    <div class="body">
+      <span class="tag">APRÈS · VRAI JEU 3D ★</span>
+      <h2>En jeu — La Mecque (Face)</h2>
+      <p class="desc">Vérification de face : regard 100 % droit et symétrique, zéro strabisme, zéro couture.</p>
+    </div>
+  </article>
+  <article>
+    <img src="img/apres_studio_34g.jpg" alt="Après studio 3/4 gauche">
+    <div class="body">
+      <span class="tag">Vérif 3D · 3/4 gauche</span>
+      <h2>Angle 3/4 gauche (Godot 4.7)</h2>
+      <p class="desc">Éclairage studio neutre pour vérifier la propreté des yeux, cils et sourcils.</p>
+    </div>
+  </article>
+  <article>
+    <img src="img/apres_studio_34d.jpg" alt="Après studio 3/4 droite">
+    <div class="body">
+      <span class="tag">Vérif 3D · 3/4 droite</span>
+      <h2>Angle 3/4 droite (Godot 4.7)</h2>
+      <p class="desc">Vérification sous l'autre angle : zéro trou, zéro artefact sur les mèches ni sur l'oreille.</p>
+    </div>
+  </article>
+</main>
+<footer>Branche isolée <code>exp/visage-mikhail</code> (<code>4af6fce</code>) · <code>integration</code> et <code>main</code> intacts · Dis-moi GO si tu veux que je le fusionne sur <code>integration</code> (et éventuellement qu'on fasse pareil sur Adam !).</footer>
+<div class="lb" id="lb" onclick="this.classList.remove('open')"><img id="lb-img" alt=""></div>
+<script>
+document.querySelectorAll('article img').forEach(i=>i.addEventListener('click',()=>{document.getElementById('lb-img').src=i.src;document.getElementById('lb').classList.add('open')}));
+</script>
+</body>
+</html>

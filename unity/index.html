@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes">
+<title>Sira</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#1d140c;touch-action:none}
+#c{width:100vw;height:100vh;display:block}
+#ch{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f5e6c8;font:600 20px sans-serif}
+#b{width:60vw;max-width:420px;height:10px;background:#4a3524;border-radius:5px;margin-top:14px;overflow:hidden}
+#p{height:100%;width:0;background:#f0b44c}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="-1"></canvas>
+<div id="ch">Sira<div id="b"><div id="p"></div></div></div>
+<script>
+window.SIRA_T0 = performance.now();
+var s = document.createElement("script");
+s.src = "Build/web.loader.js";
+s.onload = function () {
+  createUnityInstance(document.querySelector("#c"), {
+    dataUrl: "Build/web.data.unityweb",
+    frameworkUrl: "Build/web.framework.js.unityweb",
+    codeUrl: "Build/web.wasm.unityweb",
+    streamingAssetsUrl: "StreamingAssets",
+    companyName: "Iqra Studio",
+    productName: "Sira",
+    productVersion: "1.0",
+    matchWebGLToCanvasSize: true,
+    devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
+  }, function (p) { document.querySelector("#p").style.width = (100 * p) + "%"; })
+  .then(function (u) {
+    window.unityInstance = u;
+    document.querySelector("#ch").remove();
+    window.SIRA_PRET = performance.now() - window.SIRA_T0;
+    console.log("SIRA_PRET " + Math.round(window.SIRA_PRET) + " ms");
+  }).catch(function (m) { console.error("SIRA_ERREUR " + m); });
+};
+document.body.appendChild(s);
+</script>
+</body>
+</html>

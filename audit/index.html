@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sira — Audit Design & Correctifs (Avant / Après)</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: #1b120b; color: #fdf6e6; line-height: 1.5; padding: 18px 14px 60px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  h1 { color: #ffd97d; font-size: 1.7rem; margin: 0 0 8px; }
+  .lead { color: #e8d7b8; margin: 0 0 22px; font-size: 0.98rem; }
+  .pill { display: inline-block; padding: 4px 11px; border-radius: 999px; font-weight: 700; font-size: 0.8rem; margin-right: 6px; }
+  .ok { background: #1f7a3e; color: #eaffef; }
+  .prop { background: #147a75; color: #e8fffe; }
+  .sec {
+    background: #271a10; border: 2px solid #593b20; border-radius: 18px;
+    padding: 18px; margin-bottom: 24px;
+  }
+  h2 { margin: 0 0 8px; color: #ffe39c; font-size: 1.25rem; }
+  p { margin: 0 0 14px; color: #eadbc0; font-size: 0.95rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+  figure { margin: 0; background: #1a110a; border: 1px solid #4a311a; border-radius: 14px; overflow: hidden; }
+  figure img { width: 100%; height: auto; display: block; }
+  figcaption { padding: 9px 12px; font-size: 0.86rem; font-weight: 600; color: #ffebb8; }
+  .tag-av { color: #ff8c7a; }
+  .tag-ap { color: #6ef08f; }
+  .tag-mq { color: #6be8e0; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 24px; }
+  .btn {
+    display: inline-block; padding: 10px 16px; border-radius: 12px; text-decoration: none;
+    font-weight: 700; color: #2b1605; background: linear-gradient(180deg, #ffe28a, #e2a433);
+    border: 2px solid #fff0b8;
+  }
+  .btn.alt { background: linear-gradient(180deg, #3fd0c7, #168a84); color: #fff; border-color: #9bf2ec; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Sira — Audit Design &amp; Correctifs (Avant / Après)</h1>
+  <p class="lead">Tout ce qui est en <b>Partie 1</b> est déjà codé et en ligne sur le lien Preview. Les <b>3 propositions de la Partie 2</b> attendent ton feu vert (« Go 1, 2, 3 »).</p>
+  <div class="links">
+    <a class="btn" href="../atelier/?v=6ab8b7e-1797048707">Tester le jeu (Preview Dev)</a>
+    <a class="btn alt" href="../?v=6ab8b7e-1797048707">Tester le jeu (Preview Joueur)</a>
+  </div>
+
+  <div class="sec">
+    <span class="pill ok">✅ EN LIGNE SUR PREVIEW</span>
+    <h2>1. Boutique Option 3 reconstruite à 100 % fidèle à la maquette</h2>
+    <p>Fini les cases plates et les boutons gris : vraies icônes peintes 3D (bois, pierres, corde, dattes + cœur, gigot + croix verte, étoile dorée, chameau), ruban turquoise &amp; or sculpté, 4 coins dorés rivetés, sceaux dorés festonnés et boutons 3D verts brillants (ou bronze doré chaud). <b>0 octet ajouté au pack de départ</b> (tout est dans le pack Ville web).</p>
+    <div class="grid">
+      <figure><img src="img/boutique_avant.jpg" alt="Avant"><figcaption><span class="tag-av">AVANT</span> — Version plate rejetée</figcaption></figure>
+      <figure><img src="img/boutique_maquette.jpg" alt="Maquette"><figcaption><span class="tag-mq">MAQUETTE PROMISE</span> — Option 3 validée</figcaption></figure>
+      <figure><img src="img/boutique_apres_pc.jpg" alt="Après PC"><figcaption><span class="tag-ap">APRÈS (VRAI JEU)</span> — PC / Tablette</figcaption></figure>
+      <figure><img src="img/boutique_apres_chameaux.jpg" alt="Après Chameaux"><figcaption><span class="tag-ap">APRÈS (VRAI JEU)</span> — Stand de Chameaux</figcaption></figure>
+      <figure><img src="img/boutique_apres_mobile.jpg" alt="Après Mobile"><figcaption><span class="tag-ap">APRÈS (VRAI JEU)</span> — Mobile Portrait</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="sec">
+    <span class="pill ok">✅ EN LIGNE SUR PREVIEW</span>
+    <h2>2. Maisons qui disparaissaient (LOD + portée qualité Basse)</h2>
+    <p>Deux causes corrigées : (1) zone morte de 6 à 21 cm dans <code>allege.gd</code> entre la maison de près et sa copie lointaine (84 maisons sur 97 disparaissaient en passant à ~28 m) ; (2) portée des maisons coupée à 145 m (seulement 87 m en Basse), qui effaçait toute la moitié nord de La Mecque. Portée passée à 260 m (340 m pour les montagnes) + <code>custom_aabb</code> alignée.</p>
+    <div class="grid">
+      <figure><img src="img/maisons_avant.jpg" alt="Maisons Avant"><figcaption><span class="tag-av">AVANT (Qualité Basse)</span> — Toute la moitié nord de La Mecque et les montagnes disparaissaient</figcaption></figure>
+      <figure><img src="img/maisons_apres.jpg" alt="Maisons Après"><figcaption><span class="tag-ap">APRÈS (Qualité Basse)</span> — Toutes les maisons, palmiers et montagnes restent solides</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="sec">
+    <span class="pill prop">🎨 PROPOSITION 1 À VALIDER</span>
+    <h2>3. Menu Pause lumineux (style Option 3)</h2>
+    <p>Passer du fond chocolat très sombre et des boutons plats au même parchemin ivoire + coins or + ruban turquoise + tuiles pastel 3D que la nouvelle Boutique.</p>
+    <div class="grid">
+      <figure><img src="img/pause_avant.jpg" alt="Pause Avant"><figcaption><span class="tag-av">AVANT</span> — Menu Pause actuel (sombre et plat)</figcaption></figure>
+      <figure><img src="img/pause_apres.jpg" alt="Pause Après"><figcaption><span class="tag-mq">APRÈS PROPOSÉ</span> — Menu Pause lumineux style Option 3</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="sec">
+    <span class="pill prop">🎨 PROPOSITION 2 À VALIDER</span>
+    <h2>4. Carnet d'Adam illustré &amp; Mes Quêtes corrigé</h2>
+    <p>Le Carnet actuel est à 70 % vide à droite (aucune image du lieu !), et dans Mes Quêtes les textes sont coupés en « ... » avec le bouton MONTRE-MOI décalé. Proposition : vrai livre parchemin illustré avec les paysages déjà peints du jeu.</p>
+    <div class="grid">
+      <figure><img src="img/carnet_avant.jpg" alt="Carnet Avant"><figcaption><span class="tag-av">AVANT</span> — Carnet actuel (70 % vide à droite)</figcaption></figure>
+      <figure><img src="img/quetes_avant.jpg" alt="Quêtes Avant"><figcaption><span class="tag-av">AVANT</span> — Mes Quêtes (textes coupés et bouton décalé)</figcaption></figure>
+      <figure><img src="img/carnet_apres.jpg" alt="Carnet Après"><figcaption><span class="tag-mq">APRÈS PROPOSÉ</span> — Carnet illustré style Option 3</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="sec">
+    <span class="pill prop">🎨 PROPOSITION 3 À VALIDER</span>
+    <h2>5. Rue de La Mecque épurée &amp; HUD parchemin / or</h2>
+    <p>N'afficher les noms des PNJ secondaires qu'à courte distance (&lt; 7 m) pour supprimer le fouillis de textes qui se chevauchent au loin, retirer les touches clavier (F/V/Space) sur mobile, et harmoniser le HUD du haut sans déplacer le rangeur validé.</p>
+    <div class="grid">
+      <figure><img src="img/hud_avant.jpg" alt="HUD Avant"><figcaption><span class="tag-av">AVANT</span> — Noms 3D qui se chevauchent + touches clavier sur mobile</figcaption></figure>
+      <figure><img src="img/hud_apres.jpg" alt="HUD Après"><figcaption><span class="tag-mq">APRÈS PROPOSÉ</span> — Rue propre + HUD parchemin &amp; or 3D</figcaption></figure>
+    </div>
+  </div>
+</div>
+</body>
+</html>
