@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sira v2 — Avant / Après 3D des 29 PNJ (Branche exp/visages-pnj)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#18100a;--card:#251810;--border:#503320;--cream:#fff3dd;--muted:#d9ba9d;--gold:#f49d37;--ok:#34c77b;}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(circle at top,#382012 0%,var(--bg) 520px);color:var(--cream);font-family:'Nunito',system-ui,sans-serif;line-height:1.45}
+  header{max-width:1200px;margin:0 auto;padding:24px 16px 12px;text-align:center}
+  .pill{display:inline-block;background:rgba(52,199,123,.14);border:1.5px solid var(--ok);color:#8af0b7;font-size:12px;font-weight:800;padding:4px 12px;border-radius:999px;margin-bottom:8px}
+  h1{font-family:'Fredoka',sans-serif;font-size:clamp(24px,4.6vw,40px);margin:4px 0 8px}
+  p.sub{margin:0 auto 14px;max-width:760px;color:var(--muted);font-size:15px;font-weight:700}
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+  .toolbar button,.toolbar a{text-decoration:none;cursor:pointer;border:2px solid var(--border);background:#2d1c12;color:var(--cream);font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;padding:8px 15px;border-radius:999px}
+  .toolbar button.active{background:var(--gold);color:#291305;border-color:var(--gold)}
+  main{max-width:1200px;margin:0 auto;padding:10px 14px 56px}
+  section{margin-top:26px}
+  h2{font-family:'Fredoka',sans-serif;font-size:clamp(20px,3.4vw,27px);margin:0 0 14px;color:#ffd89b;border-bottom:2px solid #442a1a;padding-bottom:6px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px}
+  .card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:12px;box-shadow:0 12px 26px rgba(0,0,0,.32)}
+  .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:10px}
+  h3{font-family:'Fredoka',sans-serif;font-size:18px;margin:0;color:#fff4e2}
+  .role{margin:2px 0 0;font-size:12.5px;color:var(--muted);font-weight:700}
+  .role code{background:#3a2417;padding:1px 6px;border-radius:6px;color:#ffd093;font-size:11.5px}
+  .angle-btn{flex-shrink:0;background:#3a2417;border:1.5px solid #6b4228;color:#ffd89b;font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;cursor:pointer}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  figure{position:relative;margin:0;border-radius:12px;overflow:hidden;border:1.5px solid #4a2e1d;cursor:zoom-in;background:#120b07}
+  figure img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+  .badge{position:absolute;top:7px;left:7px;font-size:10.5px;font-weight:900;padding:3px 8px;border-radius:999px;letter-spacing:.3px}
+  .badge.old{background:rgba(24,14,9,.82);color:#e4c6a8;border:1px solid #6b4832}
+  .badge.new{background:var(--gold);color:#2a1304}
+  .lb{position:fixed;inset:0;background:rgba(10,6,3,.95);display:none;align-items:center;justify-content:center;padding:14px;z-index:99;cursor:zoom-out}
+  .lb.open{display:flex}
+  .lb img{max-width:96vw;max-height:92vh;border-radius:14px}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:12px 16px 36px;font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <span class="pill">100 % VRAIS RENDUS 3D GODOT 4.7 · Branche exp/visages-pnj (3eb87b3)</span>
+  <h1>Refonte des 29 PNJ — Avant / Après 3D</h1>
+  <p class="sub">Tous les PNJ du jeu (sauf Adam et Mikhaïl déjà validé) refaits au niveau Pixar/DreamWorks : yeux droits et symétriques, barbes et sourcils en vrais brins, tissus tissés, normales lissées et fichiers <code>.glb</code> allégés. Touche une image pour zoomer !</p>
+  <div class="toolbar">
+    <button id="btn34" class="active" onclick="setAll('34')">Tout voir en 3/4</button>
+    <button id="btnFront" onclick="setAll('front')">Tout voir de Face</button>
+    <a href="#g0">Histoire &amp; Commerçants (16)</a>
+    <a href="#g1">Habitants &amp; Foule (13)</a>
+  </div>
+</header>
+<main>
+    <section id="g0">
+      <h2>Les 16 PNJ majeurs — Histoire & Commerçants</h2>
+      <div class="grid">
+        <article class="card" data-npc="npc-scholar">
+          <div class="card-head">
+            <div>
+              <h3>Le Vieux Bédouin / Sages</h3>
+              <p class="role">Campement du début & anciens de La Mecque · <code>npc-scholar.glb</code></p>
+            </div>
+            <button class="angle-btn" onclick="toggleAngle(this)" title="Basculer 3/4 / Face">3/4 ↔ Face</button>
+          </div>
+          <div class="pair">
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge old">AVANT</span>
+              <img loading="lazy" src="img/npc-scholar_before_34.jpg" data-34="img/npc-scholar_before_34.jpg" data-front="img/npc-scholar_before_front.jpg" alt="Le Vieux Bédouin / Sages avant">
+            </figure>
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge new">APRÈS 3D ★</span>
+              <img loading="lazy" src="img/npc-scholar_after_34.jpg" data-34="img/npc-scholar_after_34.jpg" data-front="img/npc-scholar_after_front.jpg" alt="Le Vieux Bédouin / Sages après">
+            </figure>
+          </div>
+        </article>
+        <article class="card" data-npc="h1">
+          <div class="card-head">
+            <div>
+              <h3>Le Vendeur de gigot</h3>
+              <p class="role">Scène de la balance truquée au souk · <code>h1.glb</code></p>
+            </div>
+            <button class="angle-btn" onclick="toggleAngle(this)" title="Basculer 3/4 / Face">3/4 ↔ Face</button>
+          </div>
+          <div class="pair">
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge old">AVANT</span>
+              <img loading="lazy" src="img/h1_before_34.jpg" data-34="img/h1_before_34.jpg" data-front="img/h1_before_front.jpg" alt="Le Vendeur de gigot avant">
+            </figure>
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge new">APRÈS 3D ★</span>
+              <img loading="lazy" src="img/h1_after_34.jpg" data-34="img/h1_after_34.jpg" data-front="img/h1_after_front.jpg" alt="Le Vendeur de gigot après">
+            </figure>
+          </div>
+        </article>
+        <article class="card" data-npc="h2">
+          <div class="card-head">
+            <div>
+              <h3>Le Tavernier</h3>
+              <p class="role">Taverne & Casino des flèches · <code>h2.glb</code></p>
+            </div>
+            <button class="angle-btn" onclick="toggleAngle(this)" title="Basculer 3/4 / Face">3/4 ↔ Face</button>
+          </div>
+          <div class="pair">
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge old">AVANT</span>
+              <img loading="lazy" src="img/h2_before_34.jpg" data-34="img/h2_before_34.jpg" data-front="img/h2_before_front.jpg" alt="Le Tavernier avant">
+            </figure>
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge new">APRÈS 3D ★</span>
+              <img loading="lazy" src="img/h2_after_34.jpg" data-34="img/h2_after_34.jpg" data-front="img/h2_after_front.jpg" alt="Le Tavernier après">
+            </figure>
+          </div>
+        </article>
+        <article class="card" data-npc="h3">
+          <div class="card-head">
+            <div>
+              <h3>Le Papa perdu</h3>
+              <p class="role">Mont Hirâ & descente sur les dunes · <code>h3.glb</code></p>
+            </div>
+            <button class="angle-btn" onclick="toggleAngle(this)" title="Basculer 3/4 / Face">3/4 ↔ Face</button>
+          </div>
+          <div class="pair">
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge old">AVANT</span>
+              <img loading="lazy" src="img/h3_before_34.jpg" data-34="img/h3_before_34.jpg" data-front="img/h3_before_front.jpg" alt="Le Papa perdu avant">
+            </figure>
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge new">APRÈS 3D ★</span>
+              <img loading="lazy" src="img/h3_after_34.jpg" data-34="img/h3_after_34.jpg" data-front="img/h3_after_front.jpg" alt="Le Papa perdu après">
+            </figure>
+          </div>
+        </article>
+        <article class="card" data-npc="h6">
+          <div class="card-head">
+            <div>
+              <h3>Le Devin / Chef</h3>
+              <p class="role">Tente du devin (Jour 2) · <code>h6.glb</code></p>
+            </div>
+            <button class="angle-btn" onclick="toggleAngle(this)" title="Basculer 3/4 / Face">3/4 ↔ Face</button>
+          </div>
+          <div class="pair">
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge old">AVANT</span>
+              <img loading="lazy" src="img/h6_before_34.jpg" data-34="img/h6_before_34.jpg" data-front="img/h6_before_front.jpg" alt="Le Devin / Chef avant">
+            </figure>
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge new">APRÈS 3D ★</span>
+              <img loading="lazy" src="img/h6_after_34.jpg" data-34="img/h6_after_34.jpg" data-front="img/h6_after_front.jpg" alt="Le Devin / Chef après">
+            </figure>
+          </div>
+        </article>
+        <article class="card" data-npc="kid-c">
+          <div class="card-head">
+            <div>
+              <h3>Le Petit Garçon</h3>
+              <p class="role">Cherche son papa (Jour 2) · <code>kid-c.glb</code></p>
+            </div>
+            <button class="angle-btn" onclick="toggleAngle(this)" title="Basculer 3/4 / Face">3/4 ↔ Face</button>
+          </div>
+          <div class="pair">
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge old">AVANT</span>
+              <img loading="lazy" src="img/kid-c_before_34.jpg" data-34="img/kid-c_before_34.jpg" data-front="img/kid-c_before_front.jpg" alt="Le Petit Garçon avant">
+            </figure>
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge new">APRÈS 3D ★</span>
+              <img loading="lazy" src="img/kid-c_after_34.jpg" data-34="img/kid-c_after_34.jpg" data-front="img/kid-c_after_front.jpg" alt="Le Petit Garçon après">
+            </figure>
+          </div>
+        </article>
+        <article class="card" data-npc="colosse">
+          <div class="card-head">
+            <div>
+              <h3>Bassem (le Colosse)</h3>
+              <p class="role">Le géant costaud du souk · <code>colosse.glb</code></p>
+            </div>
+            <button class="angle-btn" onclick="toggleAngle(this)" title="Basculer 3/4 / Face">3/4 ↔ Face</button>
+          </div>
+          <div class="pair">
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge old">AVANT</span>
+              <img loading="lazy" src="img/colosse_before_34.jpg" data-34="img/colosse_before_34.jpg" data-front="img/colosse_before_front.jpg" alt="Bassem (le Colosse) avant">
+            </figure>
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge new">APRÈS 3D ★</span>
+              <img loading="lazy" src="img/colosse_after_34.jpg" data-34="img/colosse_after_34.jpg" data-front="img/colosse_after_front.jpg" alt="Bassem (le Colosse) après">
+            </figure>
+          </div>
+        </article>
+        <article class="card" data-npc="karim">
+          <div class="card-head">
+            <div>
+              <h3>Karim</h3>
+              <p class="role">Habitant comique du souk (4e mur) · <code>karim.glb</code></p>
+            </div>
+            <button class="angle-btn" onclick="toggleAngle(this)" title="Basculer 3/4 / Face">3/4 ↔ Face</button>
+          </div>
+          <div class="pair">
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge old">AVANT</span>
+              <img loading="lazy" src="img/karim_before_34.jpg" data-34="img/karim_before_34.jpg" data-front="img/karim_before_front.jpg" alt="Karim avant">
+            </figure>
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge new">APRÈS 3D ★</span>
+              <img loading="lazy" src="img/karim_after_34.jpg" data-34="img/karim_after_34.jpg" data-front="img/karim_after_front.jpg" alt="Karim après">
+            </figure>
+          </div>
+        </article>
+        <article class="card" data-npc="npc-guide">
+          <div class="card-head">
+            <div>
+              <h3>Baqûm / Guide / Caravaniers</h3>
+              <p class="role">Charpentier de la Kaaba & caravaniers · <code>npc-guide.glb</code></p>
+            </div>
+            <button class="angle-btn" onclick="toggleAngle(this)" title="Basculer 3/4 / Face">3/4 ↔ Face</button>
+          </div>
+          <div class="pair">
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge old">AVANT</span>
+              <img loading="lazy" src="img/npc-guide_before_34.jpg" data-34="img/npc-guide_before_34.jpg" data-front="img/npc-guide_before_front.jpg" alt="Baqûm / Guide / Caravaniers avant">
+            </figure>
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge new">APRÈS 3D ★</span>
+              <img loading="lazy" src="img/npc-guide_after_34.jpg" data-34="img/npc-guide_after_34.jpg" data-front="img/npc-guide_after_front.jpg" alt="Baqûm / Guide / Caravaniers après">
+            </figure>
+          </div>
+        </article>
+        <article class="card" data-npc="npc-man">
+          <div class="card-head">
+            <div>
+              <h3>Homme mecquois / Caravanier</h3>
+              <p class="role">Caravaniers & citoyens · <code>npc-man.glb</code></p>
+            </div>
+            <button class="angle-btn" onclick="toggleAngle(this)" title="Basculer 3/4 / Face">3/4 ↔ Face</button>
+          </div>
+          <div class="pair">
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge old">AVANT</span>
+              <img loading="lazy" src="img/npc-man_before_34.jpg" data-34="img/npc-man_before_34.jpg" data-front="img/npc-man_before_front.jpg" alt="Homme mecquois / Caravanier avant">
+            </figure>
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge new">APRÈS 3D ★</span>
+              <img loading="lazy" src="img/npc-man_after_34.jpg" data-34="img/npc-man_after_34.jpg" data-front="img/npc-man_after_front.jpg" alt="Homme mecquois / Caravanier après">
+            </figure>
+          </div>
+        </article>
+        <article class="card" data-npc="marchand">
+          <div class="card-head">
+            <div>
+              <h3>Le Riche Marchand</h3>
+              <p class="role">Marchand & notables de Quraych · <code>marchand.glb</code></p>
+            </div>
+            <button class="angle-btn" onclick="toggleAngle(this)" title="Basculer 3/4 / Face">3/4 ↔ Face</button>
+          </div>
+          <div class="pair">
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge old">AVANT</span>
+              <img loading="lazy" src="img/marchand_before_34.jpg" data-34="img/marchand_before_34.jpg" data-front="img/marchand_before_front.jpg" alt="Le Riche Marchand avant">
+            </figure>
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge new">APRÈS 3D ★</span>
+              <img loading="lazy" src="img/marchand_after_34.jpg" data-34="img/marchand_after_34.jpg" data-front="img/marchand_after_front.jpg" alt="Le Riche Marchand après">
+            </figure>
+          </div>
+        </article>
+        <article class="card" data-npc="marchand-dattes">
+          <div class="card-head">
+            <div>
+              <h3>Marchand de dattes</h3>
+              <p class="role">Étal de dattes (+ normales lissées) · <code>marchand-dattes.glb</code></p>
+            </div>
+            <button class="angle-btn" onclick="toggleAngle(this)" title="Basculer 3/4 / Face">3/4 ↔ Face</button>
+          </div>
+          <div class="pair">
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge old">AVANT</span>
+              <img loading="lazy" src="img/marchand-dattes_before_34.jpg" data-34="img/marchand-dattes_before_34.jpg" data-front="img/marchand-dattes_before_front.jpg" alt="Marchand de dattes avant">
+            </figure>
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge new">APRÈS 3D ★</span>
+              <img loading="lazy" src="img/marchand-dattes_after_34.jpg" data-34="img/marchand-dattes_after_34.jpg" data-front="img/marchand-dattes_after_front.jpg" alt="Marchand de dattes après">
+            </figure>
+          </div>
+        </article>
+        <article class="card" data-npc="marchand-epices">
+          <div class="card-head">
+            <div>
+              <h3>Marchand d'épices</h3>
+              <p class="role">Étal d'épices du Yémen (+ normales lissées) · <code>marchand-epices.glb</code></p>
+            </div>
+            <button class="angle-btn" onclick="toggleAngle(this)" title="Basculer 3/4 / Face">3/4 ↔ Face</button>
+          </div>
+          <div class="pair">
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge old">AVANT</span>
+              <img loading="lazy" src="img/marchand-epices_before_34.jpg" data-34="img/marchand-epices_before_34.jpg" data-front="img/marchand-epices_before_front.jpg" alt="Marchand d'épices avant">
+            </figure>
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge new">APRÈS 3D ★</span>
+              <img loading="lazy" src="img/marchand-epices_after_34.jpg" data-34="img/marchand-epices_after_34.jpg" data-front="img/marchand-epices_after_front.jpg" alt="Marchand d'épices après">
+            </figure>
+          </div>
+        </article>
+        <article class="card" data-npc="marchand-tissus">
+          <div class="card-head">
+            <div>
+              <h3>Marchand de tissus</h3>
+              <p class="role">Étal de tissus brodés (+ normales lissées) · <code>marchand-tissus.glb</code></p>
+            </div>
+            <button class="angle-btn" onclick="toggleAngle(this)" title="Basculer 3/4 / Face">3/4 ↔ Face</button>
+          </div>
+          <div class="pair">
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge old">AVANT</span>
+              <img loading="lazy" src="img/marchand-tissus_before_34.jpg" data-34="img/marchand-tissus_before_34.jpg" data-front="img/marchand-tissus_before_front.jpg" alt="Marchand de tissus avant">
+            </figure>
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge new">APRÈS 3D ★</span>
+              <img loading="lazy" src="img/marchand-tissus_after_34.jpg" data-34="img/marchand-tissus_after_34.jpg" data-front="img/marchand-tissus_after_front.jpg" alt="Marchand de tissus après">
+            </figure>
+          </div>
+        </article>
+        <article class="card" data-npc="potier">
+          <div class="card-head">
+            <div>
+              <h3>Le Potier</h3>
+              <p class="role">Artisan potier (+ normales lissées) · <code>potier.glb</code></p>
+            </div>
+            <button class="angle-btn" onclick="toggleAngle(this)" title="Basculer 3/4 / Face">3/4 ↔ Face</button>
+          </div>
+          <div class="pair">
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge old">AVANT</span>
+              <img loading="lazy" src="img/potier_before_34.jpg" data-34="img/potier_before_34.jpg" data-front="img/potier_before_front.jpg" alt="Le Potier avant">
+            </figure>
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge new">APRÈS 3D ★</span>
+              <img loading="lazy" src="img/potier_after_34.jpg" data-34="img/potier_after_34.jpg" data-front="img/potier_after_front.jpg" alt="Le Potier après">
+            </figure>
+          </div>
+        </article>
+        <article class="card" data-npc="h5">
+          <div class="card-head">
+            <div>
+              <h3>Antar / Poète & Anciens</h3>
+              <p class="role">Quartier des poètes · <code>h5.glb</code></p>
+            </div>
+            <button class="angle-btn" onclick="toggleAngle(this)" title="Basculer 3/4 / Face">3/4 ↔ Face</button>
+          </div>
+          <div class="pair">
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge old">AVANT</span>
+              <img loading="lazy" src="img/h5_before_34.jpg" data-34="img/h5_before_34.jpg" data-front="img/h5_before_front.jpg" alt="Antar / Poète & Anciens avant">
+            </figure>
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge new">APRÈS 3D ★</span>
+              <img loading="lazy" src="img/h5_after_34.jpg" data-34="img/h5_after_34.jpg" data-front="img/h5_after_front.jpg" alt="Antar / Poète & Anciens après">
+            </figure>
+          </div>
+        </article></div>
+    </section>
+    <section id="g1">
+      <h2>Les 13 autres habitants — Femmes, Enfants & Foule</h2>
+      <div class="grid">
+        <article class="card" data-npc="woman-a">
+          <div class="card-head">
+            <div>
+              <h3>Mounia</h3>
+              <p class="role">Quartier des poètes · <code>woman-a.glb</code></p>
+            </div>
+            <button class="angle-btn" onclick="toggleAngle(this)" title="Basculer 3/4 / Face">3/4 ↔ Face</button>
+          </div>
+          <div class="pair">
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge old">AVANT</span>
+              <img loading="lazy" src="img/woman-a_before_34.jpg" data-34="img/woman-a_before_34.jpg" data-front="img/woman-a_before_front.jpg" alt="Mounia avant">
+            </figure>
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge new">APRÈS 3D ★</span>
+              <img loading="lazy" src="img/woman-a_after_34.jpg" data-34="img/woman-a_after_34.jpg" data-front="img/woman-a_after_front.jpg" alt="Mounia après">
+            </figure>
+          </div>
+        </article>
+        <article class="card" data-npc="woman-b">
+          <div class="card-head">
+            <div>
+              <h3>Femme du campement</h3>
+              <p class="role">Campement des bédouins · <code>woman-b.glb</code></p>
+            </div>
+            <button class="angle-btn" onclick="toggleAngle(this)" title="Basculer 3/4 / Face">3/4 ↔ Face</button>
+          </div>
+          <div class="pair">
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge old">AVANT</span>
+              <img loading="lazy" src="img/woman-b_before_34.jpg" data-34="img/woman-b_before_34.jpg" data-front="img/woman-b_before_front.jpg" alt="Femme du campement avant">
+            </figure>
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge new">APRÈS 3D ★</span>
+              <img loading="lazy" src="img/woman-b_after_34.jpg" data-34="img/woman-b_after_34.jpg" data-front="img/woman-b_after_front.jpg" alt="Femme du campement après">
+            </figure>
+          </div>
+        </article>
+        <article class="card" data-npc="npc-woman">
+          <div class="card-head">
+            <div>
+              <h3>Femme mecquoise</h3>
+              <p class="role">Habitantes de La Mecque · <code>npc-woman.glb</code></p>
+            </div>
+            <button class="angle-btn" onclick="toggleAngle(this)" title="Basculer 3/4 / Face">3/4 ↔ Face</button>
+          </div>
+          <div class="pair">
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge old">AVANT</span>
+              <img loading="lazy" src="img/npc-woman_before_34.jpg" data-34="img/npc-woman_before_34.jpg" data-front="img/npc-woman_before_front.jpg" alt="Femme mecquoise avant">
+            </figure>
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge new">APRÈS 3D ★</span>
+              <img loading="lazy" src="img/npc-woman_after_34.jpg" data-34="img/npc-woman_after_34.jpg" data-front="img/npc-woman_after_front.jpg" alt="Femme mecquoise après">
+            </figure>
+          </div>
+        </article>
+        <article class="card" data-npc="femme-jeune">
+          <div class="card-head">
+            <div>
+              <h3>Jeune femme</h3>
+              <p class="role">Foule du souk · <code>femme-jeune.glb</code></p>
+            </div>
+            <button class="angle-btn" onclick="toggleAngle(this)" title="Basculer 3/4 / Face">3/4 ↔ Face</button>
+          </div>
+          <div class="pair">
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge old">AVANT</span>
+              <img loading="lazy" src="img/femme-jeune_before_34.jpg" data-34="img/femme-jeune_before_34.jpg" data-front="img/femme-jeune_before_front.jpg" alt="Jeune femme avant">
+            </figure>
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge new">APRÈS 3D ★</span>
+              <img loading="lazy" src="img/femme-jeune_after_34.jpg" data-34="img/femme-jeune_after_34.jpg" data-front="img/femme-jeune_after_front.jpg" alt="Jeune femme après">
+            </figure>
+          </div>
+        </article>
+        <article class="card" data-npc="femme-mere">
+          <div class="card-head">
+            <div>
+              <h3>Mère mecquoise</h3>
+              <p class="role">Foule du souk · <code>femme-mere.glb</code></p>
+            </div>
+            <button class="angle-btn" onclick="toggleAngle(this)" title="Basculer 3/4 / Face">3/4 ↔ Face</button>
+          </div>
+          <div class="pair">
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge old">AVANT</span>
+              <img loading="lazy" src="img/femme-mere_before_34.jpg" data-34="img/femme-mere_before_34.jpg" data-front="img/femme-mere_before_front.jpg" alt="Mère mecquoise avant">
+            </figure>
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge new">APRÈS 3D ★</span>
+              <img loading="lazy" src="img/femme-mere_after_34.jpg" data-34="img/femme-mere_after_34.jpg" data-front="img/femme-mere_after_front.jpg" alt="Mère mecquoise après">
+            </figure>
+          </div>
+        </article>
+        <article class="card" data-npc="femme-grandmere">
+          <div class="card-head">
+            <div>
+              <h3>Grand-mère</h3>
+              <p class="role">Foule du souk (bandeau pièces d'argent) · <code>femme-grandmere.glb</code></p>
+            </div>
+            <button class="angle-btn" onclick="toggleAngle(this)" title="Basculer 3/4 / Face">3/4 ↔ Face</button>
+          </div>
+          <div class="pair">
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge old">AVANT</span>
+              <img loading="lazy" src="img/femme-grandmere_before_34.jpg" data-34="img/femme-grandmere_before_34.jpg" data-front="img/femme-grandmere_before_front.jpg" alt="Grand-mère avant">
+            </figure>
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge new">APRÈS 3D ★</span>
+              <img loading="lazy" src="img/femme-grandmere_after_34.jpg" data-34="img/femme-grandmere_after_34.jpg" data-front="img/femme-grandmere_after_front.jpg" alt="Grand-mère après">
+            </figure>
+          </div>
+        </article>
+        <article class="card" data-npc="femme-marchande">
+          <div class="card-head">
+            <div>
+              <h3>Marchande</h3>
+              <p class="role">Commerçante du souk · <code>femme-marchande.glb</code></p>
+            </div>
+            <button class="angle-btn" onclick="toggleAngle(this)" title="Basculer 3/4 / Face">3/4 ↔ Face</button>
+          </div>
+          <div class="pair">
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge old">AVANT</span>
+              <img loading="lazy" src="img/femme-marchande_before_34.jpg" data-34="img/femme-marchande_before_34.jpg" data-front="img/femme-marchande_before_front.jpg" alt="Marchande avant">
+            </figure>
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge new">APRÈS 3D ★</span>
+              <img loading="lazy" src="img/femme-marchande_after_34.jpg" data-34="img/femme-marchande_after_34.jpg" data-front="img/femme-marchande_after_front.jpg" alt="Marchande après">
+            </figure>
+          </div>
+        </article>
+        <article class="card" data-npc="homme-jeune">
+          <div class="card-head">
+            <div>
+              <h3>Jeune homme</h3>
+              <p class="role">Foule du souk · <code>homme-jeune.glb</code></p>
+            </div>
+            <button class="angle-btn" onclick="toggleAngle(this)" title="Basculer 3/4 / Face">3/4 ↔ Face</button>
+          </div>
+          <div class="pair">
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge old">AVANT</span>
+              <img loading="lazy" src="img/homme-jeune_before_34.jpg" data-34="img/homme-jeune_before_34.jpg" data-front="img/homme-jeune_before_front.jpg" alt="Jeune homme avant">
+            </figure>
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge new">APRÈS 3D ★</span>
+              <img loading="lazy" src="img/homme-jeune_after_34.jpg" data-34="img/homme-jeune_after_34.jpg" data-front="img/homme-jeune_after_front.jpg" alt="Jeune homme après">
+            </figure>
+          </div>
+        </article>
+        <article class="card" data-npc="homme-porteur">
+          <div class="card-head">
+            <div>
+              <h3>Porteur du souk</h3>
+              <p class="role">Foule du souk · <code>homme-porteur.glb</code></p>
+            </div>
+            <button class="angle-btn" onclick="toggleAngle(this)" title="Basculer 3/4 / Face">3/4 ↔ Face</button>
+          </div>
+          <div class="pair">
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge old">AVANT</span>
+              <img loading="lazy" src="img/homme-porteur_before_34.jpg" data-34="img/homme-porteur_before_34.jpg" data-front="img/homme-porteur_before_front.jpg" alt="Porteur du souk avant">
+            </figure>
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge new">APRÈS 3D ★</span>
+              <img loading="lazy" src="img/homme-porteur_after_34.jpg" data-34="img/homme-porteur_after_34.jpg" data-front="img/homme-porteur_after_front.jpg" alt="Porteur du souk après">
+            </figure>
+          </div>
+        </article>
+        <article class="card" data-npc="homme-henne">
+          <div class="card-head">
+            <div>
+              <h3>Homme au henné</h3>
+              <p class="role">Barbe traditionnelle au henné · <code>homme-henne.glb</code></p>
+            </div>
+            <button class="angle-btn" onclick="toggleAngle(this)" title="Basculer 3/4 / Face">3/4 ↔ Face</button>
+          </div>
+          <div class="pair">
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge old">AVANT</span>
+              <img loading="lazy" src="img/homme-henne_before_34.jpg" data-34="img/homme-henne_before_34.jpg" data-front="img/homme-henne_before_front.jpg" alt="Homme au henné avant">
+            </figure>
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge new">APRÈS 3D ★</span>
+              <img loading="lazy" src="img/homme-henne_after_34.jpg" data-34="img/homme-henne_after_34.jpg" data-front="img/homme-henne_after_front.jpg" alt="Homme au henné après">
+            </figure>
+          </div>
+        </article>
+        <article class="card" data-npc="h4">
+          <div class="card-head">
+            <div>
+              <h3>Garçon du souk</h3>
+              <p class="role">Foule (+ normales lissées) · <code>h4.glb</code></p>
+            </div>
+            <button class="angle-btn" onclick="toggleAngle(this)" title="Basculer 3/4 / Face">3/4 ↔ Face</button>
+          </div>
+          <div class="pair">
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge old">AVANT</span>
+              <img loading="lazy" src="img/h4_before_34.jpg" data-34="img/h4_before_34.jpg" data-front="img/h4_before_front.jpg" alt="Garçon du souk avant">
+            </figure>
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge new">APRÈS 3D ★</span>
+              <img loading="lazy" src="img/h4_after_34.jpg" data-34="img/h4_after_34.jpg" data-front="img/h4_after_front.jpg" alt="Garçon du souk après">
+            </figure>
+          </div>
+        </article>
+        <article class="card" data-npc="kid-b">
+          <div class="card-head">
+            <div>
+              <h3>Petite fille</h3>
+              <p class="role">Enfants de La Mecque · <code>kid-b.glb</code></p>
+            </div>
+            <button class="angle-btn" onclick="toggleAngle(this)" title="Basculer 3/4 / Face">3/4 ↔ Face</button>
+          </div>
+          <div class="pair">
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge old">AVANT</span>
+              <img loading="lazy" src="img/kid-b_before_34.jpg" data-34="img/kid-b_before_34.jpg" data-front="img/kid-b_before_front.jpg" alt="Petite fille avant">
+            </figure>
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge new">APRÈS 3D ★</span>
+              <img loading="lazy" src="img/kid-b_after_34.jpg" data-34="img/kid-b_after_34.jpg" data-front="img/kid-b_after_front.jpg" alt="Petite fille après">
+            </figure>
+          </div>
+        </article>
+        <article class="card" data-npc="npc-child">
+          <div class="card-head">
+            <div>
+              <h3>Petit garçon bouclé</h3>
+              <p class="role">Enfants du souk · <code>npc-child.glb</code></p>
+            </div>
+            <button class="angle-btn" onclick="toggleAngle(this)" title="Basculer 3/4 / Face">3/4 ↔ Face</button>
+          </div>
+          <div class="pair">
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge old">AVANT</span>
+              <img loading="lazy" src="img/npc-child_before_34.jpg" data-34="img/npc-child_before_34.jpg" data-front="img/npc-child_before_front.jpg" alt="Petit garçon bouclé avant">
+            </figure>
+            <figure onclick="zoom(this.querySelector('img'))">
+              <span class="badge new">APRÈS 3D ★</span>
+              <img loading="lazy" src="img/npc-child_after_34.jpg" data-34="img/npc-child_after_34.jpg" data-front="img/npc-child_after_front.jpg" alt="Petit garçon bouclé après">
+            </figure>
+          </div>
+        </article></div>
+    </section></main>
+<footer>Branche isolée <code>exp/visages-pnj</code> (<code>3eb87b3</code>) · <code>main</code> intact · Dis-moi si tu valides tout (ou si tu veux retoucher un PNJ précis) et je fusionne sur <code>main</code> !</footer>
+<div class="lb" id="lb" onclick="this.classList.remove('open')"><img id="lb-img" alt=""></div>
+<script>
+function zoom(img){document.getElementById('lb-img').src=img.src;document.getElementById('lb').classList.add('open');}
+function toggleAngle(btn){
+  const card=btn.closest('.card');
+  const imgs=card.querySelectorAll('img');
+  const toFront=imgs[0].src.includes('_34.jpg');
+  imgs.forEach(i=>i.src=toFront?i.dataset.front:i.dataset['34']);
+}
+function setAll(mode){
+  document.getElementById('btn34').classList.toggle('active',mode==='34');
+  document.getElementById('btnFront').classList.toggle('active',mode==='front');
+  document.querySelectorAll('.card img').forEach(i=>i.src=mode==='front'?i.dataset.front:i.dataset['34']);
+}
+</script>
+</body>
+</html>
