@@ -3,50 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Sira v2 — Test 4 Émotions + Lèvres 3D sur Le Devin</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<title>Test 3D Émotions &amp; Lèvres v2 — Le Devin</title>
 <style>
-  :root{--bg:#18100a;--card:#251810;--border:#503320;--cream:#fff3dd;--muted:#d9ba9d;--gold:#f49d37;--ok:#34c77b;}
-  *{box-sizing:border-box}
-  body{margin:0;background:radial-gradient(circle at top,#382012 0%,var(--bg) 520px);color:var(--cream);font-family:'Nunito',system-ui,sans-serif;line-height:1.45;padding:18px 14px 48px}
-  main{max-width:920px;margin:0 auto}
-  header{text-align:center;margin-bottom:20px}
-  .pill{display:inline-block;background:rgba(52,199,123,.14);border:1.5px solid var(--ok);color:#8af0b7;font-size:12px;font-weight:800;padding:4px 12px;border-radius:999px;margin-bottom:8px}
-  h1{font-family:'Fredoka',sans-serif;font-size:clamp(24px,5vw,38px);margin:4px 0 8px}
-  p.sub{margin:0 auto;max-width:680px;color:var(--muted);font-size:15px;font-weight:700}
-  .card{background:var(--card);border:2px solid var(--border);border-radius:20px;padding:16px;margin-bottom:18px;box-shadow:0 12px 26px rgba(0,0,0,.35)}
-  h2{font-family:'Fredoka',sans-serif;font-size:21px;margin:0 0 10px;color:#ffd89b}
-  .vid-wrap{max-width:480px;margin:0 auto;border-radius:16px;overflow:hidden;border:2px solid #6b4328;background:#120b07}
-  video{width:100%;display:block}
-  .dl{display:inline-block;margin-top:12px;background:var(--gold);color:#291305;font-weight:800;text-decoration:none;padding:9px 18px;border-radius:999px;font-size:14px}
-  .sheet{width:100%;border-radius:14px;border:1.5px solid #593722;display:block}
+  body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:#1c110a; color:#f7ead9; padding:16px; max-width:760px; margin:auto; }
+  h1 { color:#ffcf70; font-size:1.35rem; margin:8px 0 6px; }
+  p { color:#d8c4ad; line-height:1.45; font-size:0.95rem; }
+  video { width:100%; max-width:512px; display:block; margin:14px auto; border-radius:14px; border:2px solid #593a23; background:#000; }
+  img { width:100%; border-radius:12px; border:2px solid #593a23; margin-top:12px; }
+  .btn { display:inline-block; background:#e87928; color:#fff; text-decoration:none; font-weight:700; padding:11px 18px; border-radius:10px; margin:8px 8px 8px 0; }
+  .btn.alt { background:#442916; border:1px solid #8a5b35; }
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <span class="pill">100 % VRAI RENDU 3D GODOT 4.7 · MÊME MODÈLE h6.glb (+0 Ko)</span>
-    <h1>4 Émotions + Lèvres 3D — Le Devin</h1>
-    <p class="sub">Normal (sans sourire forcé) → Énervé (sourcils froncés, regard dur, bouche vers le bas) → Inquiet → Joyeux. Tout en temps réel GPU à 60 FPS.</p>
-  </header>
-
-  <section class="card" style="text-align:center">
-    <h2>1. Vidéo MP4 — Les 4 émotions enchaînées</h2>
-    <div class="vid-wrap">
-      <video autoplay loop muted playsinline controls>
-        <source src="devin_emotions.mp4" type="video/mp4">
-      </video>
-    </div>
-    <a class="dl" href="devin_emotions.mp4" target="_blank">Ouvrir le MP4 directement</a>
-  </section>
-
-  <section class="card">
-    <h2>2. Planche des 4 émotions (Repos vs Parole)</h2>
-    <img class="sheet" src="sheet_emotions.jpg" alt="Planche 4 émotions Le Devin">
-  </section>
-</main>
+  <h1>Le Devin — Test 3D Émotions Complètes + Lèvres (v2)</h1>
+  <p>4 vraies textures d'expressions complètes (<strong>Normal</strong>, <strong>Énervé</strong>, <strong>Inquiet</strong>, <strong>Joyeux</strong> — moustache, sourcils, regard et joues changent ensemble, zéro sourire résiduel) + animation 3D des lèvres, dents et mâchoire.</p>
+  <a class="btn" href="./devin_emotions_v2.mp4">Ouvrir la vidéo MP4 directe</a>
+  <a class="btn alt" href="./sheet_emotions_v2.jpg">Voir la planche 4×3 (HD)</a>
+  <video controls playsinline autoplay loop muted preload="auto" poster="./sheet_emotions_v2.jpg">
+    <source src="./devin_emotions_v2.mp4" type="video/mp4">
+  </video>
+  <img src="./sheet_emotions_v2.jpg" alt="Planche 4 émotions Le Devin v2">
 </body>
 </html>
