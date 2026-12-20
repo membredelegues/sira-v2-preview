@@ -118,10 +118,10 @@
   <h1>Refonte Réalisme — Tous les 30 PNJ de Sira (hors Adam)</h1>
   <p class="sub">
     Maquettes <b>100 % rendus 3D réels Godot 4.7</b> sous l'éclairage réel de La Mecque (pose debout naturelle) :
-    proportions anatomiques (tête, carrure, mains), vêtements 7ᵉ siècle en lin/laine/cuir/broderies, et shader PBR V2.
+    têtes 100 % d'AVANT conservées à l'identique + corps, mains & vêtements 7ᵉ siècle d'APRÈS en lin/laine/cuir/broderies, et shader PBR V2.
   </p>
   <div class="guarantees">
-    <span class="pill-ok">✓ Visages animés 100 % intacts (0 régression)</span>
+    <span class="pill-ok">✓ Têtes 100 % d'AVANT (taille, visage & animations intacts)</span>
     <span class="pill-ok">✓ Adam intouché</span>
     <span class="pill-ok">✓ Impact poids Web/Mobile : +0 Ko</span>
     <span class="pill-info">⏳ En attente de ta validation avant fusion dans le jeu</span>
@@ -148,7 +148,7 @@
 <main>
   <div class="section-intro" id="intro-box">
     <b>Ce qui change en APRÈS :</b>
-    (1) <b>Proportions réalistes</b> : têtes rééquilibrées, silhouettes affinées sans aplatir le visage, mains géantes cartoon réduites.
+    (1) <b>Têtes 100 % d'AVANT</b> : même taille, même visage, même lumière et mêmes animations validées — <b>seuls le corps (silhouette + mains) et les vêtements changent</b>.
     (2) <b>Vêtements &amp; matières réalistes</b> : lin écru tissé, broderies fines, laine, cuir cousu, sandales, peau des bras/torse — fini les couleurs fluo et le plastique plat.
     (3) <b>Shader PBR V2</b> : relief 3D sans couture sur les plis, séparation lin/cuir/or/peau SSS, reflet réaliste dans les yeux.
     <i>Clique sur n'importe quelle image pour zoomer.</i>
@@ -185,8 +185,8 @@ function render() {
   if (mode === "anim") {
     catRow.style.display = "none";
     for (const a of ANIMS) {
-      const s1 = `img/${a.id}_anim_sourire.jpg`;
-      const s2 = `img/${a.id}_anim_enerve.jpg`;
+      const s1 = `img/${a.id}_anim_sourire.jpg?v=v3`;
+      const s2 = `img/${a.id}_anim_enerve.jpg?v=v3`;
       const card = document.createElement("div");
       card.className = "card";
       card.innerHTML = `
@@ -217,18 +217,18 @@ function render() {
   for (const n of list) {
     let leftSrc, rightSrc, lBadge, rBadge, lClass, rClass;
     if (mode === "full") {
-      leftSrc = `img/${n.id}_full_avant.jpg`;
-      rightSrc = `img/${n.id}_full_apres.jpg`;
+      leftSrc = `img/${n.id}_full_avant.jpg?v=v3`;
+      rightSrc = `img/${n.id}_full_apres.jpg?v=v3`;
       lBadge = "AVANT"; rBadge = "APRÈS (3D RÉEL)";
       lClass = "b-avant"; rClass = "b-apres";
     } else if (mode === "bust") {
-      leftSrc = `img/${n.id}_bust_avant.jpg`;
-      rightSrc = `img/${n.id}_bust_apres.jpg`;
+      leftSrc = `img/${n.id}_bust_avant.jpg?v=v3`;
+      rightSrc = `img/${n.id}_bust_apres.jpg?v=v3`;
       lBadge = "BUSTE AVANT"; rBadge = "BUSTE APRÈS";
       lClass = "b-avant"; rClass = "b-apres";
     } else {
-      leftSrc = `img/${n.id}_full_apres.jpg`;
-      rightSrc = `img/${n.id}_back_apres.jpg`;
+      leftSrc = `img/${n.id}_full_apres.jpg?v=v3`;
+      rightSrc = `img/${n.id}_back_apres.jpg?v=v3`;
       lBadge = "APRÈS FACE"; rBadge = "APRÈS DOS 3D";
       lClass = "b-apres"; rClass = "b-dos";
     }
@@ -252,7 +252,7 @@ function render() {
       </div>
       <div class="card-foot">
         <div class="metrics">
-          <span class="m-tag">Tête ${n.head_old.toFixed(2)} → ${n.head_new.toFixed(2)}</span>
+          <span class="m-tag">Tête 100 % AVANT</span>
           <span class="m-tag">Silhouette ${pct(n.slim)}</span>
           <span class="m-tag">Mains ${pct(n.hand)}</span>
         </div>
