@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sira v2 — Refonte Réalisme 30 PNJ (Avant / Après 3D Réel Godot 4.7)</title>
+<style>
+  :root {
+    --bg: #14100d;
+    --card: #1f1914;
+    --border: #382c22;
+    --gold: #e6a94e;
+    --cream: #f5ead8;
+    --muted: #b8a690;
+    --green: #46c97a;
+    --orange: #e8843c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--cream); line-height: 1.45;
+  }
+  header {
+    background: linear-gradient(180deg, #271d15 0%, #14100d 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 16px 16px; text-align: center;
+  }
+  h1 { margin: 0 0 6px; font-size: clamp(1.3rem, 3.6vw, 2rem); color: var(--gold); }
+  .sub { margin: 0 auto 14px; max-width: 780px; color: var(--muted); font-size: 0.94rem; }
+  .guarantees {
+    display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+    max-width: 980px; margin: 0 auto;
+  }
+  .pill-ok {
+    background: #1a2d21; border: 1px solid #2e6642; color: #9df0ba;
+    padding: 5px 11px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+  }
+  .pill-info {
+    background: #2b2116; border: 1px solid #594127; color: #f4cb87;
+    padding: 5px 11px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+  }
+  .controls {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(20, 16, 13, 0.95); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; align-items: center;
+  }
+  .row-btn { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  button.tab {
+    background: #271f18; color: var(--cream); border: 1px solid var(--border);
+    padding: 7px 13px; border-radius: 10px; font-size: 0.84rem; font-weight: 600;
+    cursor: pointer; transition: 0.15s;
+  }
+  button.tab.active { background: var(--gold); color: #1a120b; border-color: var(--gold); }
+  button.cat {
+    background: transparent; color: var(--muted); border: 1px solid var(--border);
+    padding: 5px 11px; border-radius: 999px; font-size: 0.78rem; cursor: pointer;
+  }
+  button.cat.active { background: #3d2e1e; color: var(--gold); border-color: var(--gold); }
+  main { max-width: 1440px; margin: 0 auto; padding: 16px 12px 48px; }
+  .grid {
+    display: grid; gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr));
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  .card-head {
+    padding: 11px 14px 8px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .card-title { font-weight: 700; font-size: 1rem; color: var(--cream); }
+  .card-id { font-family: monospace; font-size: 0.75rem; color: var(--muted); }
+  .pair {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: #0e0b09;
+  }
+  .shot { position: relative; cursor: zoom-in; overflow: hidden; }
+  .shot img { width: 100%; display: block; object-fit: cover; }
+  .badge {
+    position: absolute; top: 8px; left: 8px; padding: 3px 8px; border-radius: 6px;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.03em;
+    backdrop-filter: blur(4px);
+  }
+  .b-avant { background: rgba(40, 26, 18, 0.85); color: #f0be92; border: 1px solid rgba(240,190,146,0.35); }
+  .b-apres { background: rgba(18, 62, 34, 0.88); color: #9cf7bd; border: 1px solid rgba(120,240,160,0.4); }
+  .b-dos   { background: rgba(20, 48, 70, 0.88); color: #9cd6ff; border: 1px solid rgba(130,200,255,0.4); }
+  .b-emo   { background: rgba(88, 28, 20, 0.88); color: #ffb9a8; border: 1px solid rgba(255,160,140,0.4); }
+  .card-foot { padding: 10px 14px 12px; display: flex; flex-direction: column; gap: 6px; }
+  .metrics { display: flex; flex-wrap: wrap; gap: 6px; }
+  .m-tag {
+    font-size: 0.73rem; padding: 2px 8px; border-radius: 6px;
+    background: #2a221b; color: #e2c59d; border: 1px solid #3f3227;
+  }
+  .notes { font-size: 0.82rem; color: var(--muted); margin: 0; }
+  .card-actions { display: flex; gap: 6px; margin-top: 2px; }
+  .mini-btn {
+    background: #292119; color: var(--cream); border: 1px solid var(--border);
+    padding: 4px 9px; border-radius: 7px; font-size: 0.74rem; cursor: pointer;
+  }
+  .mini-btn.active { background: #463523; border-color: var(--gold); color: var(--gold); }
+  #lightbox {
+    position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,0.92);
+    display: none; align-items: center; justify-content: center; flex-direction: column; padding: 16px;
+  }
+  #lightbox.open { display: flex; }
+  #lightbox img { max-width: 96vw; max-height: 84vh; border-radius: 10px; box-shadow: 0 12px 48px #000; }
+  #lb-cap { margin-top: 10px; color: var(--cream); font-size: 0.92rem; text-align: center; }
+  .section-intro {
+    background: #1e1813; border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px 16px; margin-bottom: 16px; font-size: 0.86rem; color: var(--muted);
+  }
+  .section-intro b { color: var(--cream); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Refonte Réalisme — Tous les 30 PNJ de Sira (hors Adam)</h1>
+  <p class="sub">
+    Maquettes <b>100 % rendus 3D réels Godot 4.7</b> sous l'éclairage réel de La Mecque (pose debout naturelle) :
+    proportions anatomiques (tête, carrure, mains), vêtements 7ᵉ siècle en lin/laine/cuir/broderies, et shader PBR V2.
+  </p>
+  <div class="guarantees">
+    <span class="pill-ok">✓ Visages animés 100 % intacts (0 régression)</span>
+    <span class="pill-ok">✓ Adam intouché</span>
+    <span class="pill-ok">✓ Impact poids Web/Mobile : +0 Ko</span>
+    <span class="pill-info">⏳ En attente de ta validation avant fusion dans le jeu</span>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="row-btn">
+    <button class="tab active" data-mode="full">Plein Pied (Avant / Après)</button>
+    <button class="tab" data-mode="bust">Gros Plan Buste (Avant / Après)</button>
+    <button class="tab" data-mode="back">Face + Dos 3D (Après)</button>
+    <button class="tab" data-mode="anim">Preuve Animations Visages (10 héros)</button>
+  </div>
+  <div class="row-btn" id="cat-row">
+    <button class="cat active" data-cat="all">Tous (30)</button>
+    <button class="cat" data-cat="heros">Héros &amp; Quêtes (10)</button>
+    <button class="cat" data-cat="marchands">Marchands &amp; Artisans (4)</button>
+    <button class="cat" data-cat="femmes">Femmes (7)</button>
+    <button class="cat" data-cat="hommes">Hommes (5)</button>
+    <button class="cat" data-cat="enfants">Enfants (4)</button>
+  </div>
+</div>
+
+<main>
+  <div class="section-intro" id="intro-box">
+    <b>Ce qui change en APRÈS :</b>
+    (1) <b>Proportions réalistes</b> : têtes rééquilibrées, silhouettes affinées sans aplatir le visage, mains géantes cartoon réduites.
+    (2) <b>Vêtements &amp; matières réalistes</b> : lin écru tissé, broderies fines, laine, cuir cousu, sandales, peau des bras/torse — fini les couleurs fluo et le plastique plat.
+    (3) <b>Shader PBR V2</b> : relief 3D sans couture sur les plis, séparation lin/cuir/or/peau SSS, reflet réaliste dans les yeux.
+    <i>Clique sur n'importe quelle image pour zoomer.</i>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<div id="lightbox" onclick="this.classList.remove('open')">
+  <img id="lb-img" src="" alt="">
+  <div id="lb-cap"></div>
+</div>
+
+<script>
+const NPCS = [{"id": "kid-a", "name": "Mikhaïl (ami d'Adam)", "cat": "heros", "head_old": 1.0, "head_new": 0.84, "slim": 0.94, "hand": 0.9, "notes": "Proportions d'enfant de 11-12 ans (fin de la grosse tête), gilet en peau de mouton réaliste, lin écru tissé, broderie rouge-ocre, sacoche & sandales cuir cousu."}, {"id": "h6", "name": "Le Devin", "cat": "heros", "head_old": 1.0, "head_new": 0.86, "slim": 0.91, "hand": 0.86, "notes": "Silhouette plus noble & élancée, tunique safran-ocre tissée (fini le jaune plastique), manteau prune brodé or-bronze, keffieh jacquard, pièces & sacoches cuir."}, {"id": "h1", "name": "Le Tavernier", "cat": "heros", "head_old": 1.0, "head_new": 0.87, "slim": 0.92, "hand": 0.86, "notes": "Carrure réaliste et mains affinées, tunique ocre en lin épais, châle cramoisi drapé, large ceinture tissée châtaigne, pantalon écru froissé."}, {"id": "h2", "name": "Vendeur de Gigot", "cat": "heros", "head_old": 1.0, "head_new": 0.85, "slim": 0.9, "hand": 0.86, "notes": "Garde sa bonhomie robuste mais mieux proportionné, tunique rayée coton-lin lourd, gilet laine forêt, ceinture cuir avec clés métal & sacoche."}, {"id": "colosse", "name": "Bassem (Le Colosse)", "cat": "heros", "head_old": 1.0, "head_new": 0.92, "slim": 0.98, "hand": 0.84, "notes": "Mains géantes cartoon affinées (-16 %), tunique lin brut cousu, ceinture cramoisie brodée à franges, pantalon indigo tissé, brassards cuir cloutés, peau musclée réaliste."}, {"id": "h3", "name": "Baqum (Charpentier / Kaaba)", "cat": "heros", "head_old": 1.0, "head_new": 0.87, "slim": 0.94, "hand": 0.88, "notes": "Stature digne et élancée, tunique olive patinée par le désert, grand châle laine brute à rayures tissées et franges, ceinture corde chanvre."}, {"id": "npc-guide", "name": "Le Guide / Chamelier", "cat": "heros", "head_old": 1.0, "head_new": 0.87, "slim": 0.94, "hand": 0.88, "notes": "Tunique lin écru naturel (fini le blanc hôpital) avec galons turquoise brodés, turban bleu-sarcelle naturel, ceinturon cuir multi-poches détaillé."}, {"id": "npc-scholar", "name": "Le Sage / Savant", "cat": "heros", "head_old": 1.0, "head_new": 0.83, "slim": 0.94, "hand": 0.88, "notes": "Tête & turban rééquilibrés, robe sable-ocre tissée, manteau laine de chameau brun foncé surpiqué, châle écru rayé à franges."}, {"id": "karim", "name": "Karim", "cat": "heros", "head_old": 1.0, "head_new": 0.82, "slim": 0.94, "hand": 0.88, "notes": "Proportions nettement plus crédibles (tête -18 %), tunique sarcelle délavée en lin, gilet suède ocre cousu, ceinture cuir avec parchemins."}, {"id": "marchand", "name": "Le Riche Marchand / Papa", "cat": "heros", "head_old": 0.74, "head_new": 0.71, "slim": 0.93, "hand": 0.87, "notes": "Robe ivoire lin fin, manteau laine camel surpiqué à bords brodés, large ceinture soie cramoisie plissée, silhouette plus naturelle."}, {"id": "marchand-tissus", "name": "Marchand de Tissus", "cat": "marchands", "head_old": 0.9, "head_new": 0.83, "slim": 0.94, "hand": 0.87, "notes": "Fini le bleu/jaune fluo : indigo profond brodé or, sous-tunique safran doré naturel, écharpe yéménite cramoisie-safran tissée à franges."}, {"id": "marchand-dattes", "name": "Marchand de Dattes", "cat": "marchands", "head_old": 0.84, "head_new": 0.78, "slim": 0.94, "hand": 0.88, "notes": "Robe olive-mousse patinée par le sable, châle lin brut croisé, bandoulière et sacoches cuir châtaigne cousu avec boucles laiton."}, {"id": "marchand-epices", "name": "Marchand d'Épices", "cat": "marchands", "head_old": 0.9, "head_new": 0.82, "slim": 0.93, "hand": 0.88, "notes": "Robe lin écru naturel, drapé cramoisi profond (fini le rouge néon), ceinture safran tressée à glands, turban lin plissé."}, {"id": "potier", "name": "Le Potier", "cat": "marchands", "head_old": 0.88, "head_new": 0.84, "slim": 0.95, "hand": 0.88, "notes": "Chemise lin terre cuite naturelle (fini l'orange fluo), tablier en cuir huilé réaliste avec traces d'argile séchée & cordelette."}, {"id": "woman-a", "name": "Habitante (robe indigo)", "cat": "femmes", "head_old": 1.0, "head_new": 0.86, "slim": 0.95, "hand": 0.88, "notes": "Taches blanches nettoyées, robe indigo naturel en lin avec galon argent-écru, voile safran-terracotta doux, ceinture corde tressée & anneau laiton."}, {"id": "npc-woman", "name": "Habitante (robe grenat)", "cat": "femmes", "head_old": 1.0, "head_new": 0.86, "slim": 0.95, "hand": 0.88, "notes": "Robe grenat-bordeaux en lin tissé propre avec broderie dorée en bas, grand voile ivoire souple, port élégant et naturel."}, {"id": "femme-jeune", "name": "Jeune Femme (voile safran)", "cat": "femmes", "head_old": 1.0, "head_new": 0.86, "slim": 0.95, "hand": 0.88, "notes": "Robe indigo tissée ornée d'une frise brodée palmiers & géométrie rouge-or, voile safran fluide, ceinture tissée brune."}, {"id": "femme-mere", "name": "Mère de Famille", "cat": "femmes", "head_old": 1.0, "head_new": 0.87, "slim": 0.91, "hand": 0.88, "notes": "Silhouette maternelle plus réaliste, robe lin olive-sauge, châle laine cannelle, ceinture traditionnelle rouge-écru brodée à franges."}, {"id": "femme-marchande", "name": "La Marchande", "cat": "femmes", "head_old": 1.0, "head_new": 0.87, "slim": 0.95, "hand": 0.88, "notes": "Robe lin écru, long gilet laine rouille rayé finement gansé, collier perles turquoise, sacoche cuir cousu, bandeau rouge brodé."}, {"id": "femme-grandmere", "name": "Grand-Mère (robe brodée)", "cat": "femmes", "head_old": 1.0, "head_new": 0.84, "slim": 0.92, "hand": 0.88, "notes": "Robe bordeaux-prune à broderie point-de-croix ultra-nette (plastron, manches, ourlet), voile indigo fané & bandeau à pièces d'argent."}, {"id": "woman-b", "name": "Vieille Dame (lin brodé)", "cat": "femmes", "head_old": 0.58, "head_new": 0.55, "slim": 0.91, "hand": 0.88, "notes": "Silhouette moins carrée, robe lin sable-avoine ornée d'un plastron brodé terre cuite & or détaillé, châle laine vert forêt plissé."}, {"id": "npc-man", "name": "Habitant (manteau brun)", "cat": "hommes", "head_old": 1.0, "head_new": 0.88, "slim": 0.94, "hand": 0.88, "notes": "Manteau laine de chameau expresso surpiqué, robe intérieure lin écru, ceinture rayée indigo-prune & sacoche cuir."}, {"id": "h5", "name": "Ancien / Sage (manteau brun)", "cat": "hommes", "head_old": 0.85, "head_new": 0.8, "slim": 0.93, "hand": 0.88, "notes": "Aba lourde en laine de chameau châtaigne texturée, robe écru aux plis naturels, agal noir tressé, ceinture cuir & pendentif."}, {"id": "homme-jeune", "name": "Jeune Mecquois (keffieh)", "cat": "hommes", "head_old": 1.0, "head_new": 0.87, "slim": 0.95, "hand": 0.88, "notes": "Tunique lin écru patiné, gilet suède-laine brun foncé cousu, keffieh rouge-blanc jacquard ultra-fin & agal noir tressé."}, {"id": "homme-porteur", "name": "Le Porteur", "cat": "hommes", "head_old": 1.0, "head_new": 0.87, "slim": 0.91, "hand": 0.86, "notes": "Carrure puissante mieux équilibrée, tunique de travail ocre épaisse, ceinture cuir/toile lourde & sangle d'épaule, peau musclée."}, {"id": "homme-henne", "name": "Notable (bisht bleu-vert)", "cat": "hommes", "head_old": 1.0, "head_new": 0.87, "slim": 0.94, "hand": 0.88, "notes": "Bisht bleu-sarcelle persan en laine fine bordé de galons or vieilli, robe ivoire lin, chapelet bois de cèdre poli."}, {"id": "kid-c", "name": "Enfant (tunique ocre)", "cat": "enfants", "head_old": 0.78, "head_new": 0.7, "slim": 0.94, "hand": 0.9, "notes": "Proportions d'enfant naturelles, tunique coton terre cuite & lin écru patiné, bandeau lin brut, ceinture & sandales cuir."}, {"id": "h4", "name": "Jeune Berger (chapeau paille)", "cat": "enfants", "head_old": 0.8, "head_new": 0.74, "slim": 0.92, "hand": 0.9, "notes": "Tunique & pantalon lin avoine (fini le gris plat), chapeau en feuilles de palmier tressées dans le dos, corde chanvre torsadée."}, {"id": "kid-b", "name": "Petite Fille (robe sauge)", "cat": "enfants", "head_old": 1.0, "head_new": 0.8, "slim": 0.94, "hand": 0.9, "notes": "Fini la grosse tête et le vert fluo : proportions d'enfant naturelles, robe lin vert sauge à ourlet brodé, voile safran, bracelets laiton."}, {"id": "npc-child", "name": "Enfant (modèle secondaire)", "cat": "enfants", "head_old": 0.6, "head_new": 0.56, "slim": 0.94, "hand": 0.9, "notes": "Proportions affinées + shader PBR V2 (lin écru chaud, relief de plis, peau SSS, sandales cuir satiné)."}];
+const ANIMS = [{"id": "kid-a", "name": "Mikhaïl"}, {"id": "h6", "name": "Le Devin"}, {"id": "h1", "name": "Tavernier"}, {"id": "h2", "name": "Vendeur de Gigot"}, {"id": "colosse", "name": "Bassem"}, {"id": "woman-a", "name": "Habitante indigo"}, {"id": "h3", "name": "Baqum"}, {"id": "npc-guide", "name": "Le Guide"}, {"id": "marchand-tissus", "name": "Marchand de Tissus"}, {"id": "femme-grandmere", "name": "Grand-Mère"}];
+let mode = "full";
+let cat = "all";
+
+function zoom(src, cap) {
+  document.getElementById("lb-img").src = src;
+  document.getElementById("lb-cap").textContent = cap;
+  document.getElementById("lightbox").classList.add("open");
+}
+
+function pct(v) {
+  const d = Math.round((v - 1.0) * 100);
+  return (d >= 0 ? "+" : "") + d + "%";
+}
+
+function render() {
+  const g = document.getElementById("grid");
+  const catRow = document.getElementById("cat-row");
+  g.innerHTML = "";
+  if (mode === "anim") {
+    catRow.style.display = "none";
+    for (const a of ANIMS) {
+      const s1 = `img/${a.id}_anim_sourire.jpg`;
+      const s2 = `img/${a.id}_anim_enerve.jpg`;
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <div class="card-head">
+          <span class="card-title">${a.name}</span>
+          <span class="card-id">${a.id} • APRÈS</span>
+        </div>
+        <div class="pair">
+          <div class="shot" onclick="zoom('${s1}', '${a.name} — APRÈS : Sourire + bouche ouverte en parlant')">
+            <span class="badge b-apres">SOURIRE + PAROLE</span>
+            <img src="${s1}" loading="lazy" alt="">
+          </div>
+          <div class="shot" onclick="zoom('${s2}', '${a.name} — APRÈS : Énervé + bouche ouverte')">
+            <span class="badge b-emo">ÉNERVÉ + PAROLE</span>
+            <img src="${s2}" loading="lazy" alt="">
+          </div>
+        </div>
+        <div class="card-foot">
+          <p class="notes">Vérification 3D réelle Godot 4.7 : les émotions, les lèvres, les sourcils, le Blink-Swap et les barbes 3D restent 100 % alignés après la refonte.</p>
+        </div>`;
+      g.appendChild(card);
+    }
+    return;
+  }
+
+  catRow.style.display = "flex";
+  const list = cat === "all" ? NPCS : NPCS.filter(n => n.cat === cat);
+  for (const n of list) {
+    let leftSrc, rightSrc, lBadge, rBadge, lClass, rClass;
+    if (mode === "full") {
+      leftSrc = `img/${n.id}_full_avant.jpg`;
+      rightSrc = `img/${n.id}_full_apres.jpg`;
+      lBadge = "AVANT"; rBadge = "APRÈS (3D RÉEL)";
+      lClass = "b-avant"; rClass = "b-apres";
+    } else if (mode === "bust") {
+      leftSrc = `img/${n.id}_bust_avant.jpg`;
+      rightSrc = `img/${n.id}_bust_apres.jpg`;
+      lBadge = "BUSTE AVANT"; rBadge = "BUSTE APRÈS";
+      lClass = "b-avant"; rClass = "b-apres";
+    } else {
+      leftSrc = `img/${n.id}_full_apres.jpg`;
+      rightSrc = `img/${n.id}_back_apres.jpg`;
+      lBadge = "APRÈS FACE"; rBadge = "APRÈS DOS 3D";
+      lClass = "b-apres"; rClass = "b-dos";
+    }
+
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <div class="card-head">
+        <span class="card-title">${n.name}</span>
+        <span class="card-id">${n.id}</span>
+      </div>
+      <div class="pair">
+        <div class="shot" onclick="zoom('${leftSrc}', '${n.name} — ${lBadge}')">
+          <span class="badge ${lClass}">${lBadge}</span>
+          <img src="${leftSrc}" loading="lazy" alt="">
+        </div>
+        <div class="shot" onclick="zoom('${rightSrc}', '${n.name} — ${rBadge}')">
+          <span class="badge ${rClass}">${rBadge}</span>
+          <img src="${rightSrc}" loading="lazy" alt="">
+        </div>
+      </div>
+      <div class="card-foot">
+        <div class="metrics">
+          <span class="m-tag">Tête ${n.head_old.toFixed(2)} → ${n.head_new.toFixed(2)}</span>
+          <span class="m-tag">Silhouette ${pct(n.slim)}</span>
+          <span class="m-tag">Mains ${pct(n.hand)}</span>
+        </div>
+        <p class="notes">${n.notes}</p>
+      </div>`;
+    g.appendChild(card);
+  }
+}
+
+document.querySelectorAll("button.tab").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("button.tab").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    mode = btn.dataset.mode;
+    render();
+  };
+});
+document.querySelectorAll("button.cat").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("button.cat").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    cat = btn.dataset.cat;
+    render();
+  };
+});
+render();
+</script>
+</body>
+</html>
